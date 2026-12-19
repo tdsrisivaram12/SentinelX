@@ -1,0 +1,74 @@
+{
+  "selected_model": "XGBoost",
+  "selection_criterion": "Validation F1.5 (recall-weighted), ROC-AUC, and controlled FPR",
+  "calibrated_triage_thresholds": {
+    "suspicious_threshold": 0.3,
+    "malicious_threshold": 0.45,
+    "critical_threshold": 0.85
+  },
+  "candidates": {
+    "RandomForest": {
+      "cv": {
+        "best_cv_f1_5": 0.9934,
+        "best_params": {
+          "classifier__n_estimators": 200,
+          "classifier__min_samples_split": 2,
+          "classifier__min_samples_leaf": 1,
+          "classifier__max_features": "log2",
+          "classifier__max_depth": 15,
+          "classifier__class_weight": null
+        }
+      },
+      "validation_metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.9926,
+        "precision": 0.9939,
+        "recall": 0.9927,
+        "f1_score": 0.9933,
+        "f1_5_score": 0.9931,
+        "roc_auc": 0.9997,
+        "pr_auc": 0.9998,
+        "false_positive_rate": 0.0075,
+        "confusion_matrix": {
+          "tn": 665,
+          "fp": 5,
+          "fn": 6,
+          "tp": 816
+        }
+      }
+    },
+    "XGBoost": {
+      "cv": {
+        "best_cv_f1_5": 0.9943,
+        "best_params": {
+          "classifier__subsample": 1.0,
+          "classifier__scale_pos_weight": 1.2,
+          "classifier__n_estimators": 450,
+          "classifier__min_child_weight": 1,
+          "classifier__max_depth": 4,
+          "classifier__learning_rate": 0.15,
+          "classifier__gamma": 0.3,
+          "classifier__colsample_bytree": 1.0
+        }
+      },
+      "validation_metrics": {
+        "threshold": 0.5,
+        "accuracy": 0.994,
+        "precision": 0.9939,
+        "recall": 0.9951,
+        "f1_score": 0.9945,
+        "f1_5_score": 0.9948,
+        "roc_auc": 0.9991,
+        "pr_auc": 0.9993,
+        "false_positive_rate": 0.0075,
+        "confusion_matrix": {
+          "tn": 665,
+          "fp": 5,
+          "fn": 4,
+          "tp": 818
+        }
+      }
+    }
+  },
+  "saved_model_path": "C:\\Users\\kiran_ghj8lk1\\OneDrive\\Desktop\\MEM4\\model2\\artifacts\\best_pdf_threat_model.joblib"
+}

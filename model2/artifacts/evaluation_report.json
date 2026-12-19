@@ -1,0 +1,121 @@
+{
+  "test_set_size": 1492,
+  "selected_model": "XGBoost",
+  "test_comparison_at_default_0_5": {
+    "RandomForest": {
+      "threshold": 0.5,
+      "accuracy": 0.9933,
+      "precision": 0.9927,
+      "recall": 0.9951,
+      "f1_score": 0.9939,
+      "f1_5_score": 0.9944,
+      "roc_auc": 0.9998,
+      "pr_auc": 0.9998,
+      "false_positive_rate": 0.0089,
+      "confusion_matrix": {
+        "tn": 665,
+        "fp": 6,
+        "fn": 4,
+        "tp": 817
+      }
+    },
+    "XGBoost": {
+      "threshold": 0.5,
+      "accuracy": 0.9946,
+      "precision": 0.9951,
+      "recall": 0.9951,
+      "f1_score": 0.9951,
+      "f1_5_score": 0.9951,
+      "roc_auc": 0.9996,
+      "pr_auc": 0.9997,
+      "false_positive_rate": 0.006,
+      "confusion_matrix": {
+        "tn": 667,
+        "fp": 4,
+        "fn": 4,
+        "tp": 817
+      }
+    }
+  },
+  "selected_model_at_calibrated_threshold": {
+    "threshold": 0.45,
+    "accuracy": 0.9946,
+    "precision": 0.9951,
+    "recall": 0.9951,
+    "f1_score": 0.9951,
+    "f1_5_score": 0.9951,
+    "roc_auc": 0.9996,
+    "pr_auc": 0.9997,
+    "false_positive_rate": 0.006,
+    "confusion_matrix": {
+      "tn": 667,
+      "fp": 4,
+      "fn": 4,
+      "tp": 817
+    }
+  },
+  "three_tier_triage_audit": {
+    "thresholds": {
+      "suspicious_threshold": 0.3,
+      "malicious_threshold": 0.45
+    },
+    "tier_counts": {
+      "BENIGN": {
+        "total": 665,
+        "true_benign": 663,
+        "true_malicious": 2
+      },
+      "SUSPICIOUS": {
+        "total": 6,
+        "true_benign": 4,
+        "true_malicious": 2
+      },
+      "MALICIOUS": {
+        "total": 821,
+        "true_benign": 4,
+        "true_malicious": 817
+      }
+    },
+    "malicious_catch_rate_suspicious_or_above": 0.9976,
+    "malicious_only_recall": 0.9951,
+    "malicious_only_false_positive_rate": 0.006
+  },
+  "benign_with_javascript_audit": {
+    "total_benign_pdfs_with_js_in_test": 49,
+    "correctly_cleared_as_benign": 47,
+    "flagged_suspicious": 1,
+    "false_positives_as_malicious": 1
+  },
+  "classification_report": {
+    "BENIGN": {
+      "precision": 0.9940387481371088,
+      "recall": 0.9940387481371088,
+      "f1-score": 0.9940387481371088,
+      "support": 671.0
+    },
+    "MALICIOUS": {
+      "precision": 0.9951278928136419,
+      "recall": 0.9951278928136419,
+      "f1-score": 0.9951278928136419,
+      "support": 821.0
+    },
+    "accuracy": 0.9946380697050938,
+    "macro avg": {
+      "precision": 0.9945833204753753,
+      "recall": 0.9945833204753753,
+      "f1-score": 0.9945833204753753,
+      "support": 1492.0
+    },
+    "weighted avg": {
+      "precision": 0.9946380697050938,
+      "recall": 0.9946380697050938,
+      "f1-score": 0.9946380697050938,
+      "support": 1492.0
+    }
+  },
+  "saved_plots": {
+    "confusion_matrix": "C:\\Users\\kiran_ghj8lk1\\OneDrive\\Desktop\\MEM4\\model2\\artifacts\\confusion_matrix.png",
+    "roc_curve_comparison": "C:\\Users\\kiran_ghj8lk1\\OneDrive\\Desktop\\MEM4\\model2\\artifacts\\roc_curve_comparison.png",
+    "feature_importance": "C:\\Users\\kiran_ghj8lk1\\OneDrive\\Desktop\\MEM4\\model2\\artifacts\\feature_importance.png"
+  }
+}

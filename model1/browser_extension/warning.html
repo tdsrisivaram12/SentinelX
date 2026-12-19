@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelX Security Interstitial</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --safe: #10b981;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at top, #1e1b4b, var(--bg) 65%);
+      color: var(--text); padding: 24px;
+    }
+    .card {
+      width: 100%; max-width: 680px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px; box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .badge.block { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid var(--danger); }
+    .badge.warn  { background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid var(--warn); }
+    h1 { margin: 16px 0 8px; font-size: 26px; }
+    .subtitle { color: var(--muted); margin: 0 0 20px; line-height: 1.5; }
+    .url-box {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-family: Consolas, monospace; font-size: 13px;
+      word-break: break-all; color: #e2e8f0; margin-bottom: 18px;
+    }
+    .meter-wrap { margin-bottom: 18px; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .meter { height: 10px; background: #0b1220; border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; width: 0%; transition: width 0.3s ease; }
+    .reasons { list-style: none; padding: 0; margin: 0 0 24px; }
+    .reasons li {
+      padding: 10px 12px; background: rgba(15,23,42,0.7); border-left: 3px solid var(--warn);
+      border-radius: 6px; margin-bottom: 8px; font-size: 14px;
+    }
+    .reasons.block li { border-left-color: var(--danger); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    button {
+      border: none; border-radius: 10px; padding: 12px 18px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-primary { background: var(--safe); color: #052e16; }
+    .btn-secondary { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-trust { background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid #3b82f6; }
+    .meta { margin-top: 20px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span id="badge" class="badge block">BLOCKED</span>
+    <h1 id="heading">Dangerous Website Blocked</h1>
+    <p id="subtitle" class="subtitle">SentinelX Model 1 stopped navigation to protect you from phishing or malware.</p>
+
+    <div id="urlBox" class="url-box">Loading URL details...</div>
+
+    <div class="meter-wrap">
+      <div class="meter-label">
+        <span>Threat Risk Score</span>
+        <strong id="riskPct">--%</strong>
+      </div>
+      <div class="meter"><div id="meterFill" class="meter-fill"></div></div>
+    </div>
+
+    <ul id="reasons" class="reasons block"></ul>
+
+    <div class="actions">
+      <button id="btnBack" class="btn-primary">Go Back to Safety</button>
+      <button id="btnProceed" class="btn-secondary">Proceed Anyway (Unsafe)</button>
+      <button id="btnTrust" class="btn-trust">Trust This Domain</button>
+    </div>
+
+    <div id="meta" class="meta"></div>
+  </main>
+  <script src="warning.js"></script>
+</body>
+</html>

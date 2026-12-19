@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "SentinelX Link Shield",
+  "version": "2.0.0",
+  "description": "Holds dangerous websites before they open and streams privacy-safe link, redirect, download, and protocol telemetry to SentinelX.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "webNavigation",
+    "tabs",
+    "downloads",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "dist/background/serviceWorker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["dist/content/clickTracker.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "SentinelX Shield",
+    "default_popup": "src/popup/popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/interstitial/hold.html",
+        "src/interstitial/hold.css",
+        "dist/interstitial/hold.js",
+        "dist/popup/popup.js",
+        "dist/background/*.js",
+        "dist/content/*.js",
+        "dist/i18n/*.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

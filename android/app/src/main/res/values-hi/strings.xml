@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SentinelX</string>
+    <string name="welcome_sentence">SentinelX खतरनाक लिंक और ऐप डाउनलोड को खुलने से पहले ही रोक देता है, ताकि आप एक टैप में ब्लॉक कर सकें या अपने PIN से अनुमति दे सकें।</string>
+    <string name="turn_on_24_7">24/7 सुरक्षा चालू करें</string>
+    <string name="status_protected">सुरक्षित</string>
+    <string name="status_limited">सीमित सुरक्षा</string>
+    <string name="status_paused_schedule">शेड्यूल के अनुसार रुका हुआ</string>
+    <string name="status_off">बंद</string>
+    <string name="status_panic">पैनिक होल्ड चालू है</string>
+    <string name="offline_stale_notice">ऑफ़लाइन मोड — कैश किया गया डेटाबेस उपयोग में है (डेटा पुराना हो सकता है)।</string>
+    <string name="popup_held_what_we_did">रोक दिया गया। कुछ भी खोला या इंस्टॉल नहीं किया गया।</string>
+    <string name="btn_block">ब्लॉक करें</string>
+    <string name="btn_allow_pin">अनुमति दें (4-अंकों का PIN)</string>
+    <string name="btn_details">विवरण</string>
+    <string name="btn_panic">पैनिक: सभी नए लिंक और डाउनलोड रोकें</string>
+    <string name="weekly_summary_title">साप्ताहिक सुरक्षा सारांश</string>
+    <string name="weekly_summary_body">पिछले 7 दिनों में SentinelX ने %1$d खतरनाक लिंक और डाउनलोड ब्लॉक किए।</string>
+    <string name="unknown_not_safe">अज्ञात — अभी तक कोई रिपोर्ट नहीं (इसे सुरक्षित न मानें)।</string>
+    <string name="tab_home">होम</string>
+    <string name="tab_devices">डिवाइस</string>
+    <string name="tab_activity">गतिविधि</string>
+    <string name="tab_settings">सेटिंग्स</string>
+</resources>

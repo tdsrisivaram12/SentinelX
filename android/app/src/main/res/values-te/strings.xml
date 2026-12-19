@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SentinelX</string>
+    <string name="welcome_sentence">ప్రమాదకరమైన లింక్‌లు మరియు యాప్ డౌన్‌లోడ్‌లు తెరవకముందే SentinelX వాటిని నిలిపివేస్తుంది; మీరు ఒక్క ట్యాప్‌తో బ్లాక్ చేయవచ్చు లేదా మీ PIN తో అనుమతించవచ్చు.</string>
+    <string name="turn_on_24_7">24/7 రక్షణను ఆన్ చేయండి</string>
+    <string name="status_protected">రక్షణలో ఉంది</string>
+    <string name="status_limited">పరిమిత రక్షణ</string>
+    <string name="status_paused_schedule">షెడ్యూల్ ప్రకారం తాత్కాలికంగా ఆపబడింది</string>
+    <string name="status_off">ఆఫ్‌లో ఉంది</string>
+    <string name="status_panic">పానిక్ హోల్డ్ ఆన్‌లో ఉంది</string>
+    <string name="offline_stale_notice">ఆఫ్‌లైన్ మోడ్ — నిల్వ చేసిన డేటాబేస్ వాడుకలో ఉంది (డేటా పాతది కావచ్చు).</string>
+    <string name="popup_held_what_we_did">నిలిపివేయబడింది. ఏదీ తెరవబడలేదు లేదా ఇన్‌స్టాల్ కాలేదు.</string>
+    <string name="btn_block">బ్లాక్ చేయండి</string>
+    <string name="btn_allow_pin">అనుమతించు (4-అంకెల PIN)</string>
+    <string name="btn_details">వివరాలు</string>
+    <string name="btn_panic">పానిక్: కొత్త లింక్‌లు &amp; డౌన్‌లోడ్‌లను వెంటనే నిలిపివేయి</string>
+    <string name="weekly_summary_title">వారపు భద్రతా సారాంశం</string>
+    <string name="weekly_summary_body">గత 7 రోజులలో SentinelX %1$d ప్రమాదకరమైన లింక్‌లు మరియు డౌన్‌లోడ్‌లను బ్లాక్ చేసింది.</string>
+    <string name="unknown_not_safe">తెలియదు — ఇంకా నివేదికలు లేవు (సురక్షితమని భావించవద్దు).</string>
+    <string name="tab_home">హోమ్</string>
+    <string name="tab_devices">పరికరాలు</string>
+    <string name="tab_activity">కార్యకలాపాలు</string>
+    <string name="tab_settings">సెట్టింగ్‌లు</string>
+</resources>

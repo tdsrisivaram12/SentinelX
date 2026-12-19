@@ -1,0 +1,21 @@
+{
+  "eicar": {
+    "file": "eicar.com.txt",
+    "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+    "size_bytes": 68
+  },
+  "dummy_risky_apk": {
+    "file": "dummy_risky.apk",
+    "package_name": "com.testfixture.riskyhelper",
+    "sha256": "12e90a4fcc04bdd8a36007726de08097fa6b40aab7293565ca6438547bb5fc21",
+    "cert_sha256": "da992fb9bd4b1d34e1757319665b7aa59a2218bc71c667c5078fcbee90f88da7",
+    "size_bytes": "1401"
+  },
+  "dummy_benign_apk": {
+    "file": "dummy_benign.apk",
+    "package_name": "com.testfixture.simplecalculator",
+    "sha256": "355e531125eeb834f738b3077468511e4965ea03b2a09222bc814acd14316a3b",
+    "cert_sha256": "5dfbafc4254a16ef7551b4aabadec8e88f2490926e6391c373263f6ef3dd6ff6",
+    "size_bytes": "829"
+  }
+}

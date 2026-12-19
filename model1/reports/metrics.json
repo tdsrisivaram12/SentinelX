@@ -1,0 +1,142 @@
+{
+  "n_test": 108490,
+  "accuracy": 0.9225919439579685,
+  "macro_f1": 0.9139617639530936,
+  "weighted_f1": 0.9224987576013588,
+  "per_class": {
+    "Genuine": {
+      "precision": 0.9049213194129218,
+      "recall": 0.9545898924602462,
+      "f1": 0.9290922684065908,
+      "support": 50121
+    },
+    "Phishing": {
+      "precision": 0.9485132158590308,
+      "recall": 0.8950555599968023,
+      "f1": 0.9210093365689137,
+      "support": 50036
+    },
+    "Malware": {
+      "precision": 0.8881218757438705,
+      "recall": 0.8954758190327613,
+      "f1": 0.8917836868837765,
+      "support": 8333
+    }
+  },
+  "confusion_matrix": [
+    [
+      47845,
+      2021,
+      255
+    ],
+    [
+      4566,
+      44785,
+      685
+    ],
+    [
+      461,
+      410,
+      7462
+    ]
+  ],
+  "roc_auc_ovr_macro": 0.9806354653216044,
+  "binary": {
+    "precision": 0.9590779963321227,
+    "recall": 0.9138755161130052,
+    "f1": 0.93593129041031,
+    "fpr": 0.045410107539753795,
+    "roc_auc": 0.9806506996237568,
+    "pr_auc": 0.9858019741117806
+  },
+  "response_engine": {
+    "warn_threshold": 0.75,
+    "block_threshold": 0.9640414659705837,
+    "rates_by_true_class": {
+      "Genuine": {
+        "allow": 0.9790107938788133,
+        "warn": 0.018555096666068114,
+        "block": 0.0024341094551186128
+      },
+      "Phishing": {
+        "allow": 0.12451035254616676,
+        "warn": 0.137241186345831,
+        "block": 0.7382484611080022
+      },
+      "Malware": {
+        "allow": 0.07908316332653306,
+        "warn": 0.05436217448697948,
+        "block": 0.8665546621864875
+      }
+    }
+  },
+  "per_source_accuracy": {
+    "faizann24": {
+      "n": 20630,
+      "accuracy": 0.9605428986912263
+    },
+    "incertum": {
+      "n": 7638,
+      "accuracy": 0.9354543074103169
+    },
+    "kaggle_malicious_phish": {
+      "n": 10851,
+      "accuracy": 0.8706110035941388
+    },
+    "kaggle_phishing_urls": {
+      "n": 4430,
+      "accuracy": 0.8440180586907449
+    },
+    "openphish": {
+      "n": 11,
+      "accuracy": 0.9090909090909091
+    },
+    "phishing_database": {
+      "n": 37291,
+      "accuracy": 0.9473063205599206
+    },
+    "phishing_filter": {
+      "n": 1163,
+      "accuracy": 0.8323301805674979
+    },
+    "phiusiil": {
+      "n": 17137,
+      "accuracy": 0.8931551613467935
+    },
+    "tranco": {
+      "n": 4923,
+      "accuracy": 0.8829981718464351
+    },
+    "urlhaus_filter": {
+      "n": 4416,
+      "accuracy": 0.9030797101449275
+    }
+  },
+  "top_features_gain": {
+    "host_is_ip": 1486.8095703125,
+    "char_p_gen": 167.98777770996094,
+    "char_p_phish": 167.3954315185547,
+    "char_p_mal": 148.5429229736328,
+    "brand_is_official_domain": 51.87682342529297,
+    "subdomain_count": 34.1328239440918,
+    "word_p_mal": 32.43360900878906,
+    "host_to_url_ratio": 27.864595413208008,
+    "ext_is_executable": 24.07977294921875,
+    "word_p_gen": 23.59278678894043,
+    "word_p_phish": 22.814491271972656,
+    "host_num_digits": 19.923908233642578,
+    "num_tokens": 19.29181671142578,
+    "has_email_in_url": 14.517237663269043,
+    "file_ext_length": 14.044925689697266,
+    "count_plus": 13.613982200622559,
+    "ext_is_macro_doc": 13.583111763000488,
+    "count_at": 12.962471008300781,
+    "brand_count": 11.754386901855469,
+    "num_percent_encoded_path": 11.61115837097168,
+    "label_lookalike_digits": 11.482197761535645,
+    "count_question": 11.446784973144531,
+    "tld_is_trusted": 11.43476390838623,
+    "longest_digit_run": 11.384455680847168,
+    "host_num_dots": 11.150789260864258
+  }
+}

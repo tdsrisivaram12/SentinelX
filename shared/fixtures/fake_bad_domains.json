@@ -1,0 +1,44 @@
+{
+  "description": "Safe synthetic local test domains for SentinelX v2 verification (RFC 2606 .test TLD — never resolves on the public internet).",
+  "known_bad": [
+    {
+      "domain": "evil-phish-login.test",
+      "category": "phishing",
+      "reason": "Known phishing site reported by 42 users",
+      "attempting": "Impersonate a sign-in page to steal account passwords"
+    },
+    {
+      "domain": "fake-upi-claim.test",
+      "category": "payment_scam",
+      "reason": "Known payment scam link verified by SentinelX scan",
+      "attempting": "Trick you into approving a money transfer request"
+    },
+    {
+      "domain": "malware-dropper.sentinelx-bad.test",
+      "category": "apk_dropper",
+      "reason": "Known dangerous download host reported by 19 users",
+      "attempting": "Download an unverified app installer outside the app store"
+    }
+  ],
+  "likely_malicious": [
+    {
+      "domain": "steal-otp-bank-verify.test",
+      "category": "credential_harvest",
+      "reason": "High-risk login & OTP lures detected by local model",
+      "attempting": "Ask for one-time passcodes (OTP) on an untrusted domain"
+    }
+  ],
+  "suspicious": [
+    {
+      "domain": "paypa1-account-check.test",
+      "category": "lookalike_domain",
+      "reason": "Lookalike domain spelling reported by 1 user",
+      "attempting": "Mimic a well-known payment brand name"
+    }
+  ],
+  "no_known_threat": [
+    "example.org",
+    "wikipedia.org",
+    "developer.android.com"
+  ]
+}

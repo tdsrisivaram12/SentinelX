@@ -1,0 +1,53 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Node / Electron / Android build outputs
+node_modules/
+dist/
+android/.gradle/
+android/app/build/
+android/local.properties
+*.class
+*.qbin
+
+# Secrets & local environment files (keep .env.example files!)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Local runtime SQLite databases, logs & quarantine files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+model1/logs/
+model1/data/quarantine/
+model1/data/cache/
+
+# Large training datasets & auto-generated threat feed dumps (see DATASETS.md)
+model1/data/raw/
+model1/data/processed/
+model1/data/reputation/block_urls.tsv
+model1/data/reputation/block_hosts.tsv
+model2/data/raw/
+model2/data/processed/
+model2/data/user_datasets/
+model2/data/PDFMalware2022.csv
+
+# Oversized optional model artifact (644.91 MB; unified backend uses Model 1 XGBoost instead — see DATASETS.md)
+model2/artifacts/url_threat_model.joblib
+
+# Generated backup archives
+SENTINEL_RURAL_X_COMPLETE.zip
+*.tar.gz

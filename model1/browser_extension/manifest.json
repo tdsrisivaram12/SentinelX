@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "SentinelX — Real-Time URL, QR & Threat Protection",
+  "version": "1.0.0",
+  "description": "Monitors browser navigation, links, QR codes, downloads, and external protocol launches using the SentinelX Model 1 XGBoost engine.",
+  "permissions": [
+    "webNavigation",
+    "tabs",
+    "storage",
+    "notifications",
+    "downloads",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SentinelX Threat Protection"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["warning.html", "warning.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

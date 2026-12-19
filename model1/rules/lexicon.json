@@ -1,0 +1,73 @@
+{
+  "_comment": "Curated rule lexicon for SentinelX Model 1. Sources: Spamhaus 'most abused TLDs', Interisle Phishing Landscape reports, APWG trends, PhishTank/OpenPhish keyword studies, URL shortener lists, LOLBAS project.",
+  "suspicious_tlds": [
+    "tk", "ml", "ga", "cf", "gq", "xyz", "top", "zip", "mov", "icu", "buzz", "cyou", "rest", "bar", "click", "link",
+    "work", "fit", "loan", "men", "date", "racing", "review", "stream", "download", "gdn", "country", "kim", "science",
+    "party", "trade", "webcam", "win", "bid", "accountant", "faith", "cricket", "monster", "quest", "sbs", "cfd", "lol",
+    "pw", "su", "ru", "cn", "cc", "ws", "info", "online", "site", "website", "space", "live", "shop", "store", "fun",
+    "host", "press", "best", "support", "help", "tokyo", "uno", "beauty", "hair", "skin", "makeup", "autos", "boats",
+    "homes", "yachts", "motorcycles", "mom", "lat", "pics", "vip", "today", "life", "world", "digital", "network", "email",
+    "ink", "wang", "xin", "ren", "club", "biz", "asia", "one", "pro", "app", "dev", "page", "ly", "to", "me"
+  ],
+  "trusted_tlds": ["gov", "edu", "mil", "int", "gov.in", "nic.in", "ac.in", "edu.in", "gov.uk", "ac.uk", "gov.au", "edu.au"],
+  "shorteners": [
+    "bit.ly", "bitly.com", "goo.gl", "tinyurl.com", "t.co", "ow.ly", "is.gd", "buff.ly", "adf.ly", "bit.do", "cutt.ly",
+    "shorturl.at", "rebrand.ly", "rb.gy", "t.ly", "tiny.cc", "lnkd.in", "db.tt", "qr.ae", "cur.lv", "ity.im", "q.gs",
+    "po.st", "bc.vc", "twitthis.com", "u.to", "j.mp", "buzurl.com", "cutt.us", "u.bb", "yourls.org", "x.co", "prettylinkpro.com",
+    "scrnch.me", "filoops.info", "vzturl.com", "qr.net", "1url.com", "tweez.me", "v.gd", "link.zip.net", "s.id", "shorte.st",
+    "ouo.io", "clck.ru", "urlz.fr", "tny.im", "short.io", "bl.ink", "soo.gd", "2.gp", "linktr.ee", "surl.li", "urlr.me",
+    "kutt.it", "shrtco.de", "gg.gg", "tr.im", "zpr.io", "s.yam.com", "lstu.fr", "msha.ke", "qrco.de", "qrs.ly", "rotf.lol"
+  ],
+  "free_hosting": [
+    "000webhostapp.com", "weebly.com", "wixsite.com", "wix.com", "blogspot.com", "firebaseapp.com", "web.app",
+    "github.io", "gitlab.io", "netlify.app", "vercel.app", "herokuapp.com", "glitch.me", "repl.co", "replit.dev",
+    "pages.dev", "workers.dev", "azurewebsites.net", "cloudfront.net", "appspot.com", "sites.google.com",
+    "docs.google.com", "forms.gle", "storage.googleapis.com", "s3.amazonaws.com", "amazonaws.com", "web.core.windows.net",
+    "blob.core.windows.net", "ipfs.io", "dweb.link", "cloudflare-ipfs.com", "fleek.co", "surge.sh", "webflow.io",
+    "squarespace.com", "jimdosite.com", "yolasite.com", "godaddysites.com", "mystrikingly.com", "carrd.co",
+    "notion.site", "framer.app", "ngrok.io", "ngrok-free.app", "ngrok.app", "trycloudflare.com", "duckdns.org",
+    "no-ip.org", "ddns.net", "hopto.org", "zapto.org", "serveo.net", "loca.lt", "dynv6.net", "freenom.com",
+    "byethost.com", "epizy.com", "rf.gd", "infinityfreeapp.com", "atwebpages.com", "tiiny.site", "wcomhost.com",
+    "square.site", "my.canva.site", "codeanyapp.com", "backblazeb2.com", "r2.dev", "onrender.com", "fly.dev", "railway.app"
+  ],
+  "phishing_keywords": [
+    "login", "log-in", "signin", "sign-in", "logon", "verify", "verification", "validate", "account", "update", "secure",
+    "security", "banking", "bank", "confirm", "password", "passwd", "credential", "suspend", "suspended", "locked",
+    "unlock", "restore", "recover", "recovery", "billing", "invoice", "payment", "wallet", "authenticate", "auth",
+    "webscr", "cmd=_", "ebayisapi", "support", "customer", "service", "alert", "notice", "urgent", "limited",
+    "unusual", "activity", "reactivate", "free", "bonus", "gift", "prize", "winner", "claim", "reward", "lucky",
+    "kyc", "refund", "tax", "otp", "pin", "ssn", "seed", "airdrop", "connect-wallet", "walletconnect", "mfa", "2fa",
+    "session", "token", "signon", "webmail", "mailbox", "outlook", "office", "docusign", "sharepoint", "onedrive", "dropbox"
+  ],
+  "malware_keywords": [
+    "download", "setup", "install", "installer", "crack", "keygen", "patch", "loader", "payload", "bin", "mozi",
+    "mips", "arm7", "x86", "i686", "sh4", "m68k", "ppc", "spc", "bot", "shell", "cmd", "exploit", "dropper", "stub",
+    "update.exe", "flash", "player", "codec", "driver", "activator", "kms", "torrent", "warez", "apk", "mod"
+  ],
+  "executable_extensions": [
+    "exe", "msi", "msix", "msixbundle", "appx", "apk", "xapk", "apks", "aab", "dll", "scr", "com", "pif", "cpl",
+    "bat", "cmd", "ps1", "psm1", "vbs", "vbe", "js", "jse", "wsf", "wsh", "hta", "jar", "lnk", "reg", "inf",
+    "iso", "img", "vhd", "vhdx", "dmg", "pkg", "deb", "rpm", "sh", "bin", "elf", "run", "app", "gadget", "msp",
+    "application", "appref-ms", "xll", "chm", "url", "website", "library-ms", "settingcontent-ms", "one"
+  ],
+  "archive_extensions": ["zip", "rar", "7z", "gz", "tgz", "tar", "bz2", "xz", "cab", "ace", "arj", "lzh", "z"],
+  "document_macro_extensions": ["docm", "xlsm", "pptm", "dotm", "xltm", "xlam", "ppam", "doc", "xls", "ppt", "rtf"],
+  "lolbins": [
+    "powershell.exe", "pwsh.exe", "cmd.exe", "mshta.exe", "wscript.exe", "cscript.exe", "rundll32.exe", "regsvr32.exe",
+    "certutil.exe", "bitsadmin.exe", "msiexec.exe", "installutil.exe", "regasm.exe", "regsvcs.exe", "msbuild.exe",
+    "wmic.exe", "forfiles.exe", "schtasks.exe", "curl.exe", "hh.exe", "control.exe", "odbcconf.exe", "cmstp.exe",
+    "msxsl.exe", "esentutl.exe", "expand.exe", "extrac32.exe", "finger.exe", "ftp.exe", "bash.exe", "wsl.exe",
+    "conhost.exe", "scriptrunner.exe", "pcalua.exe", "mavinject.exe", "appinstaller.exe"
+  ],
+  "browsers": [
+    "chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe", "iexplore.exe", "safari",
+    "chromium.exe", "arc.exe", "yandex.exe", "browser.exe", "chrome", "firefox", "msedge", "brave"
+  ],
+  "external_protocols": [
+    "ms-msdt", "search-ms", "ms-officecmd", "ms-word", "ms-excel", "ms-powerpoint", "ms-appinstaller", "ms-windows-store",
+    "ms-settings", "ms-cxh", "ms-cxh-full", "mk", "its", "ms-its", "file", "smb", "steam", "zoommtg", "zoomus",
+    "msteams", "slack", "discord", "tg", "whatsapp", "skype", "callto", "tel", "sms", "mailto", "itms-services",
+    "intent", "vscode", "jnlp", "javascript", "vbscript", "data", "ldap", "ftp", "magnet", "ed2k", "bitcoin", "ethereum"
+  ],
+  "dangerous_protocols": ["ms-msdt", "search-ms", "ms-officecmd", "ms-appinstaller", "mk", "its", "ms-its", "javascript", "vbscript", "jnlp", "file", "smb", "ms-cxh", "ms-cxh-full", "ldap", "data"]
+}

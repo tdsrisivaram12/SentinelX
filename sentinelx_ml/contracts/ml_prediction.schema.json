@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SentinelX ML URL prediction",
+  "description": "Output of sentinelx_ml.predict_url(). Backend should pass model_mode / is_demo_model through to clients so demo results are never shown as real detection.",
+  "type": "object",
+  "required": ["url", "label", "confidence", "risk_score", "is_threat", "probabilities", "indicators", "model_version", "model_mode", "is_demo_model", "error"],
+  "properties": {
+    "url": {"type": ["string", "null"]},
+    "label": {"enum": ["SAFE", "SUSPICIOUS", "PHISHING", "MALICIOUS", "UNKNOWN"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "risk_score": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+    "is_threat": {"type": "boolean"},
+    "probabilities": {
+      "type": ["object", "null"],
+      "properties": {
+        "safe": {"type": "number"}, "phishing": {"type": "number"}, "malicious": {"type": "number"}
+      }
+    },
+    "indicators": {"type": "array", "items": {"type": "string"}},
+    "model_version": {"type": "string"},
+    "model_mode": {"enum": ["demo-synthetic", "trained-dataset"]},
+    "is_demo_model": {"type": "boolean"},
+    "error": {"type": ["string", "null"]}
+  }
+}

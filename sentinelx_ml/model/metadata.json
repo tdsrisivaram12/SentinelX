@@ -1,0 +1,157 @@
+{
+  "model_version": "rf-20261218101433",
+  "model_mode": "demo-synthetic",
+  "algorithm": "RandomForestClassifier",
+  "trained_at": "2026-12-18T10:14:33.271895+00:00",
+  "n_samples": 6000,
+  "n_skipped_invalid": 0,
+  "classes": [
+    "malicious",
+    "phishing",
+    "safe"
+  ],
+  "feature_names": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "num_dots_url",
+    "num_dots_host",
+    "num_hyphens_url",
+    "num_hyphens_host",
+    "num_underscores",
+    "num_digits_host",
+    "digit_ratio_url",
+    "digit_ratio_host",
+    "letter_ratio_url",
+    "num_special_chars",
+    "num_percent",
+    "num_query_params",
+    "is_https",
+    "has_ip_host",
+    "has_at_symbol",
+    "has_port",
+    "nonstandard_port",
+    "subdomain_count",
+    "path_depth",
+    "has_double_slash_path",
+    "tld_length",
+    "is_suspicious_tld",
+    "is_shortener",
+    "has_punycode",
+    "host_entropy",
+    "url_entropy",
+    "path_entropy",
+    "keyword_count_host",
+    "keyword_count_path",
+    "brand_in_subdomain",
+    "brand_in_domain_not_exact",
+    "brand_in_path",
+    "has_executable_extension",
+    "longest_host_label",
+    "longest_digit_run",
+    "vowel_ratio_host",
+    "hex_encoded_count",
+    "domain_label_length"
+  ],
+  "sklearn_version": "1.9.1",
+  "holdout_metrics": {
+    "accuracy": 0.9975,
+    "threat_recall": 0.9983333333333333,
+    "safe_false_positive_rate": 0.0033333333333333335,
+    "per_class": {
+      "malicious": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 300.0
+      },
+      "phishing": {
+        "precision": 0.9933554817275747,
+        "recall": 0.9966666666666667,
+        "f1-score": 0.9950083194675541,
+        "support": 300.0
+      },
+      "safe": {
+        "precision": 0.998330550918197,
+        "recall": 0.9966666666666667,
+        "f1-score": 0.9974979149291076,
+        "support": 600.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "malicious",
+        "phishing",
+        "safe"
+      ],
+      "matrix": [
+        [
+          300,
+          0,
+          0
+        ],
+        [
+          0,
+          299,
+          1
+        ],
+        [
+          0,
+          2,
+          598
+        ]
+      ]
+    }
+  },
+  "top_feature_importances": [
+    {
+      "feature": "has_executable_extension",
+      "importance": 0.15830704405325022
+    },
+    {
+      "feature": "keyword_count_path",
+      "importance": 0.11001063074147029
+    },
+    {
+      "feature": "is_https",
+      "importance": 0.0901895017414894
+    },
+    {
+      "feature": "digit_ratio_host",
+      "importance": 0.04533852472052035
+    },
+    {
+      "feature": "path_length",
+      "importance": 0.04491765437607485
+    },
+    {
+      "feature": "keyword_count_host",
+      "importance": 0.04105503972316258
+    },
+    {
+      "feature": "brand_in_path",
+      "importance": 0.03853964943637582
+    },
+    {
+      "feature": "num_digits_host",
+      "importance": 0.03845389866760367
+    },
+    {
+      "feature": "domain_label_length",
+      "importance": 0.0357257793890341
+    },
+    {
+      "feature": "digit_ratio_url",
+      "importance": 0.03466758650747024
+    },
+    {
+      "feature": "longest_digit_run",
+      "importance": 0.03358899066972017
+    },
+    {
+      "feature": "letter_ratio_url",
+      "importance": 0.028196942693983033
+    }
+  ]
+}

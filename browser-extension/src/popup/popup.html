@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentinelX v2 — Link Shield Console</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f8f6;
+      --card: #ffffff;
+      --surface: #ebf2ef;
+      --text: #14201c;
+      --muted: #4b5e58;
+      --border: #d3e1dc;
+      --primary: #0f6b4a;
+      --danger: #b3261e;
+      --warn: #9e5800;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1412;
+        --card: #171f1c;
+        --surface: #202b27;
+        --text: #eef5f2;
+        --muted: #a5bab2;
+        --border: #2a3934;
+        --primary: #29a87a;
+        --danger: #e05249;
+        --warn: #f2b33d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 36px;
+      min-width: 340px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .console-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .status {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .status.state-protected { color: var(--primary); }
+    .status.state-panic { color: var(--danger); }
+    .status.state-limited { color: var(--warn); }
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .honest-banner {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+    }
+    input, select {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    button {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+    }
+    button.btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+    }
+    .url-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .url-form input {
+      flex: 1 1 240px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+    }
+    .result-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .result-box[hidden], .inline-drawer[hidden] {
+      display: none;
+    }
+    .inline-drawer {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row-inline {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .list-clean {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .list-clean li {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      word-break: break-all;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="console-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="status-dot"></span>
+        <span>SentinelX v2 — Link Shield</span>
+      </div>
+      <div class="row-inline">
+        <select id="popup-lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="te">తెలుగు</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button id="btn-sync-bundle" type="button">Sync Threat DB</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="status-row">
+        <div>
+          <div class="status state-protected" id="shield-status">Protected</div>
+          <div class="note" id="shield-note">
+            Browser link hold &amp; Shared Threat DB gatekeeper active.
+          </div>
+        </div>
+        <button id="btn-panic" class="btn-danger" type="button">Panic: Hold all new links</button>
+      </div>
+
+      <div id="panic-pin-drawer" class="inline-drawer" hidden>
+        <div class="row-inline">
+          <label for="panic-pin-input" id="panic-pin-label">Enter 4-digit PIN to exit Panic Hold:</label>
+          <input id="panic-pin-input" type="password" inputmode="numeric" maxlength="4" style="width:96px;text-align:center;" placeholder="••••" />
+          <button id="btn-confirm-exit-panic" class="btn-primary" type="button">Exit Panic</button>
+        </div>
+        <div id="panic-pin-error" class="note" style="color:var(--danger);margin-top:6px;"></div>
+      </div>
+
+      <div class="pills">
+        <span class="pill" id="pill-backend">Backend: Checking…</span>
+        <span class="pill" id="pill-bundle">Signed Bundle: —</span>
+        <span class="pill" id="pill-cache">Cached Indicators: 0</span>
+        <span class="pill" id="pill-account">Device: Unpaired (Local Hold Ready)</span>
+      </div>
+
+      <div class="honest-banner" id="honest-limit-text">
+        Honest limit: Protects Chrome/Edge links and Downloads folder files; cannot stop arbitrary running programs.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pre-Navigation Link Gatekeeper (Fail-Closed Hold)</h2>
+      <p class="note">
+        Test any link through SentinelX's k-anonymity SHA-256 prefix lookup &amp; local URL risk model. Flagged links immediately open the Hold Interstitial before rendering.
+      </p>
+      <div class="url-form">
+        <input id="inspect-url-input" type="text" value="https://evil-phish-login.test/signin?user=demo" aria-label="URL to inspect" />
+        <button id="btn-inspect-url" class="btn-primary" type="button">Inspect &amp; Navigate</button>
+      </div>
+      <div class="chip-row">
+        <button class="chip preset-url" type="button" data-url="https://evil-phish-login.test/login">evil-phish-login.test (Known Bad)</button>
+        <button class="chip preset-url" type="button" data-url="https://steal-otp-bank-verify.test/otp">steal-otp-bank-verify.test (OTP Phish)</button>
+        <button class="chip preset-url" type="button" data-url="https://paypa1-account-check.test/">paypa1-account-check.test (Lookalike)</button>
+        <button class="chip preset-url" type="button" data-url="https://fake-upi-claim.test/collect">fake-upi-claim.test (Payment Scam)</button>
+        <button class="chip preset-url" type="button" data-url="https://example.org">example.org (No Known Threat)</button>
+      </div>
+      <div id="inspect-result-box" class="result-box" hidden></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Account &amp; Cross-Device Pairing (FastAPI)</h2>
+        <p class="note">
+          Connect this browser shield to the running FastAPI backend (<span class="mono">127.0.0.1:8001</span>) using an Ed25519 device keypair to report blocks and generate 10-minute pairing invites.
+        </p>
+        <div class="field-stack" id="auth-form-box">
+          <input id="auth-email" type="email" value="karthik@sentinelx.com" placeholder="Account email" />
+          <input id="auth-password" type="password" value="SentinelX#2026" placeholder="Password (min 8 chars)" />
+          <input id="auth-device-name" type="text" value="Windows Browser Shield" placeholder="Device name" />
+          <div class="row-inline">
+            <button id="btn-connect-account" class="btn-primary" type="button">Connect &amp; Pair Browser Device</button>
+            <button id="btn-create-invite" type="button">Generate 6-Digit Pairing Invite</button>
+          </div>
+        </div>
+        <div id="auth-status-box" class="result-box" hidden></div>
+        <div id="invite-output-box" class="result-box" hidden></div>
+        <ul class="list-clean" id="paired-devices-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>4-Digit Security PIN &amp; Trusted List</h2>
+        <p class="note">
+          Blocking is always 1-tap. Allowing a held link, adding a trusted domain, or turning off Panic Hold requires your 4-digit PIN (default: <span class="mono">4829</span>).
+        </p>
+        <div class="field-stack">
+          <div class="row-inline">
+            <input id="new-pin-input" type="password" inputmode="numeric" maxlength="4" style="width:110px;text-align:center;" placeholder="New PIN" />
+            <button id="btn-update-pin" type="button">Set 4-Digit PIN</button>
+          </div>
+          <div class="row-inline">
+            <input id="trust-domain-input" type="text" placeholder="trusted-site.example" style="flex:1;" />
+            <input id="trust-pin-input" type="password" inputmode="numeric" maxlength="4" style="width:90px;text-align:center;" placeholder="PIN" />
+            <button id="btn-add-trusted" type="button">Trust Domain</button>
+          </div>
+        </div>
+        <div id="pin-status-box" class="result-box" hidden></div>
+        <ul class="list-clean" id="trusted-domains-list"></ul>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Local Blocked &amp; Held Activity</h2>
+        <p class="note">Blocked domains are intercepted automatically on every retry.</p>
+        <ul class="list-clean" id="local-activity-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Shared Threat DB (Ed25519 Signed Bundle)</h2>
+        <p class="note">Anonymized SHA-256 domain &amp; APK indicators verified from <span class="mono">/threats/bundle</span>.</p>
+        <ul class="list-clean" id="shared-bundle-list"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="status-row">
+        <div>
+          <h2>Person 5 — Monitoring Agent Telemetry &amp; Correlated Chains</h2>
+          <p class="note">
+            Live correlated chains from <span class="mono">/monitoring/chains</span> linking Browser Click/Nav/Redirect/Download, Windows File/Process (PID/PPID/SHA-256/Authenticode), Network Connections, and Android Install Confirmation.
+          </p>
+        </div>
+        <div class="row-inline">
+          <button id="btn-test-live-ipc" class="btn-primary" type="button">Send Live Browser Telemetry &rarr; Agent IPC</button>
+          <button id="btn-refresh-monitoring" type="button">Refresh Telemetry</button>
+        </div>
+      </div>
+      <div class="pills" id="monitoring-pills">
+        <span class="pill" id="pill-mon-ipc">Windows Agent IPC: Checking…</span>
+        <span class="pill" id="pill-mon-events">Monitoring Events: 0</span>
+        <span class="pill" id="pill-mon-chains">Correlated Chains: 0</span>
+        <span class="pill" id="pill-mon-devices">Active Agents: 0</span>
+      </div>
+      <div id="ipc-live-status" class="result-box" hidden></div>
+      <ul class="list-clean" id="monitoring-chains-list"></ul>
+    </section>
+  </main>
+  <script type="module" src="../../dist/popup/popup.js"></script>
+</body>
+</html>

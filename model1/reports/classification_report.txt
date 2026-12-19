@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+     Genuine     0.9049    0.9546    0.9291     50121
+    Phishing     0.9485    0.8951    0.9210     50036
+     Malware     0.8881    0.8955    0.8918      8333
+
+    accuracy                         0.9226    108490
+   macro avg     0.9139    0.9150    0.9140    108490
+weighted avg     0.9237    0.9226    0.9225    108490

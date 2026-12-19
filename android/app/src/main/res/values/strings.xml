@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SentinelX</string>
+    <string name="welcome_sentence">SentinelX quietly holds dangerous links and app downloads before they open, so you can block them in one tap or allow them with your PIN.</string>
+    <string name="turn_on_24_7">Turn on 24/7 protection</string>
+    <string name="status_protected">Protected</string>
+    <string name="status_limited">Limited</string>
+    <string name="status_paused_schedule">Paused by schedule</string>
+    <string name="status_off">Off</string>
+    <string name="status_panic">Panic Hold Active</string>
+    <string name="offline_stale_notice">Offline mode — using cached threat database (data is stale).</string>
+    <string name="popup_held_what_we_did">Held. Nothing was opened or installed.</string>
+    <string name="btn_block">Block</string>
+    <string name="btn_allow_pin">Allow (4-digit PIN)</string>
+    <string name="btn_details">Details</string>
+    <string name="btn_panic">Panic: Hold all new links &amp; downloads</string>
+    <string name="weekly_summary_title">Weekly Protection Summary</string>
+    <string name="weekly_summary_body">SentinelX blocked %1$d dangerous links and downloads in the past 7 days.</string>
+    <string name="unknown_not_safe">Unknown — no reports yet (never assumed safe).</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_devices">Devices</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_settings">Settings</string>
+</resources>

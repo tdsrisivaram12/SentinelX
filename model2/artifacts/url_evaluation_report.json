@@ -1,0 +1,213 @@
+{
+  "datasets": [
+    "sid321axn/malicious-urls-dataset (malicious_phish.csv)",
+    "taruntiwarihp/phishing-site-urls (phishing_site_urls.csv)"
+  ],
+  "raw_rows_total": 1200537,
+  "conflicting_rows_removed": 196260,
+  "cleaned_unique_normalized_urls": 599891,
+  "class_distribution": {
+    "benign": 379758,
+    "phishing": 101279,
+    "defacement": 95263,
+    "malware": 23591
+  },
+  "splits": {
+    "train": 419923,
+    "val": 89984,
+    "test": 89984
+  },
+  "selected_model": "RandomForest",
+  "validation_comparison": {
+    "RandomForest": {
+      "accuracy": 0.8344,
+      "macro_precision": 0.8139,
+      "macro_recall": 0.8469,
+      "macro_f1": 0.8257,
+      "weighted_f1": 0.8394,
+      "roc_auc_ovr": 0.9652,
+      "binary_threat_recall": 0.8873,
+      "binary_threat_precision": 0.7488,
+      "binary_threat_roc_auc": 0.9471,
+      "confusion_matrix": [
+        [
+          47133,
+          2857,
+          6910,
+          64
+        ],
+        [
+          1378,
+          12440,
+          465,
+          6
+        ],
+        [
+          2189,
+          372,
+          12423,
+          208
+        ],
+        [
+          153,
+          28,
+          272,
+          3086
+        ]
+      ]
+    },
+    "XGBoost": {
+      "accuracy": 0.8202,
+      "macro_precision": 0.7957,
+      "macro_recall": 0.8609,
+      "macro_f1": 0.818,
+      "weighted_f1": 0.8272,
+      "roc_auc_ovr": 0.9686,
+      "binary_threat_recall": 0.9299,
+      "binary_threat_precision": 0.7135,
+      "binary_threat_roc_auc": 0.9532,
+      "confusion_matrix": [
+        [
+          44632,
+          3748,
+          8471,
+          113
+        ],
+        [
+          902,
+          12858,
+          516,
+          13
+        ],
+        [
+          1326,
+          457,
+          13153,
+          256
+        ],
+        [
+          87,
+          26,
+          260,
+          3166
+        ]
+      ]
+    }
+  },
+  "test_comparison": {
+    "RandomForest": {
+      "accuracy": 0.835,
+      "macro_precision": 0.8151,
+      "macro_recall": 0.8489,
+      "macro_f1": 0.8274,
+      "weighted_f1": 0.8399,
+      "roc_auc_ovr": 0.9654,
+      "binary_threat_recall": 0.8872,
+      "binary_threat_precision": 0.7496,
+      "binary_threat_roc_auc": 0.9472,
+      "confusion_matrix": [
+        [
+          47176,
+          2890,
+          6828,
+          70
+        ],
+        [
+          1384,
+          12430,
+          467,
+          8
+        ],
+        [
+          2202,
+          381,
+          12421,
+          188
+        ],
+        [
+          138,
+          24,
+          263,
+          3114
+        ]
+      ]
+    },
+    "XGBoost": {
+      "accuracy": 0.8204,
+      "macro_precision": 0.7956,
+      "macro_recall": 0.8612,
+      "macro_f1": 0.8183,
+      "weighted_f1": 0.8273,
+      "roc_auc_ovr": 0.9688,
+      "binary_threat_recall": 0.929,
+      "binary_threat_precision": 0.7144,
+      "binary_threat_roc_auc": 0.9533,
+      "confusion_matrix": [
+        [
+          44700,
+          3771,
+          8373,
+          120
+        ],
+        [
+          912,
+          12835,
+          526,
+          16
+        ],
+        [
+          1352,
+          494,
+          13105,
+          241
+        ],
+        [
+          81,
+          24,
+          252,
+          3182
+        ]
+      ]
+    }
+  },
+  "selected_model_classification_report": {
+    "BENIGN": {
+      "precision": 0.9268369351669941,
+      "recall": 0.8281721789200197,
+      "f1-score": 0.874731142920715,
+      "support": 56964.0
+    },
+    "DEFACEMENT": {
+      "precision": 0.7904610492845787,
+      "recall": 0.8698999230177059,
+      "f1-score": 0.8282801359365629,
+      "support": 14289.0
+    },
+    "PHISHING": {
+      "precision": 0.6217027879273237,
+      "recall": 0.8176013691416535,
+      "f1-score": 0.7063205481788973,
+      "support": 15192.0
+    },
+    "MALWARE": {
+      "precision": 0.921301775147929,
+      "recall": 0.8799095789771122,
+      "f1-score": 0.9001300766006648,
+      "support": 3539.0
+    },
+    "accuracy": 0.8350484530583214,
+    "macro avg": {
+      "precision": 0.8150756368817064,
+      "recall": 0.8488957625141228,
+      "f1-score": 0.82736547590921,
+      "support": 89984.0
+    },
+    "weighted avg": {
+      "precision": 0.8534476445203638,
+      "recall": 0.8350484530583214,
+      "f1-score": 0.8399211170514393,
+      "support": 89984.0
+    }
+  },
+  "saved_model_path": "C:\\Users\\kiran_ghj8lk1\\OneDrive\\Desktop\\MEM4\\model2\\artifacts\\url_threat_model.joblib"
+}

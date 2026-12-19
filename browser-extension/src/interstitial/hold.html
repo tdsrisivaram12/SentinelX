@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentinelX — Link Held</title>
+  <link rel="stylesheet" href="hold.css" />
+</head>
+<body>
+  <main class="hold-shell">
+    <header class="hold-header">
+      <span class="badge">SentinelX Shield</span>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </header>
+
+    <section class="hold-card">
+      <span class="tier-pill" id="threat-tier-badge">HELD · FAIL-CLOSED</span>
+      <h1 id="hold-title">Website held for your safety</h1>
+      <p class="domain-label" id="target-domain">evil-phish-login.test</p>
+      <p class="reason-line" id="why-dangerous">Known phishing site reported by SentinelX users.</p>
+      <p class="trying-line" id="what-trying">Impersonate a sign-in page to steal passwords.</p>
+      <p class="reassurance" id="what-we-did"><strong>Held. Nothing was opened or installed.</strong></p>
+
+      <div class="actions">
+        <button id="btn-block" class="btn-block" type="button">
+          BLOCK (One tap — never open again)
+        </button>
+        <button id="btn-allow" class="btn-allow" type="button">
+          ALLOW ONCE (Requires 4-digit PIN)
+        </button>
+      </div>
+
+      <div id="pin-drawer" class="pin-drawer" hidden>
+        <label for="pin-input" id="pin-label">Enter your 4-digit PIN</label>
+        <div class="pin-row">
+          <input id="pin-input" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" />
+          <button id="btn-confirm-pin" type="button">Confirm PIN</button>
+        </div>
+        <p class="pin-hint" id="pin-hint">Default local PIN is 4829 unless changed in Shield Console. 5 wrong tries trigger a 5-minute lockout.</p>
+        <p id="pin-error" class="pin-error"></p>
+      </div>
+
+      <div id="decision-banner" class="decision-banner" hidden></div>
+
+      <details class="details-box" open>
+        <summary id="details-summary">Details</summary>
+        <p id="details-body">Default state is fail-closed (HELD). If paired, your Primary phone was also notified.</p>
+      </details>
+    </section>
+
+    <footer class="nav-footer">
+      <a class="nav-link" id="back-to-console" href="../popup/popup.html">&larr; Back to SentinelX Shield Console</a>
+      <button class="nav-link" id="btn-test-retry" type="button">Simulate Retry on This Domain</button>
+    </footer>
+  </main>
+  <script type="module" src="../../dist/interstitial/hold.js"></script>
+</body>
+</html>

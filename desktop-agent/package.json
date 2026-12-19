@@ -1,0 +1,13 @@
+{
+  "name": "@sentinelx/desktop-agent",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SentinelX v2 Windows Monitoring & Tray Agent — Process, Network, Downloads Quarantine & Event Correlation",
+  "main": "dist/main/runMonitoringAgent.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node src/main/runMonitoringAgent.ts",
+    "test": "node --test src/**/*.test.ts"
+  }
+}

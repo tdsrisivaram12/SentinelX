@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SentinelXMonitoringEventEnvelope",
+  "type": "object",
+  "required": [
+    "event_id",
+    "device_id",
+    "source",
+    "event_type",
+    "timestamp_utc",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 64
+    },
+    "correlation_id": {
+      "type": ["string", "null"],
+      "maxLength": 64
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "source": {
+      "enum": ["BROWSER_EXTENSION", "WINDOWS_AGENT", "ANDROID_AGENT"]
+    },
+    "event_type": {
+      "enum": [
+        "BROWSER_CLICK",
+        "BROWSER_NAV",
+        "BROWSER_REDIRECT",
+        "BROWSER_PROTOCOL_LAUNCH",
+        "BROWSER_DOWNLOAD",
+        "FILE_CREATED",
+        "FILE_QUARANTINED",
+        "PROCESS_START",
+        "PROCESS_EXIT",
+        "NETWORK_CONNECT",
+        "DNS_QUERY",
+        "ANDROID_APK_DOWNLOAD",
+        "ANDROID_PKG_INSTALL",
+        "ANDROID_PKG_UPDATE",
+        "ANDROID_PRIVILEGED_SERVICE"
+      ]
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 48
+    },
+    "severity": {
+      "enum": ["INFO", "LOW", "MEDIUM", "HIGH"],
+      "default": "INFO"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

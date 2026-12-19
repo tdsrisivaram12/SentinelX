@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelx-ml"
+version = "1.0.0"
+description = "SentinelX AI/ML engine: URL feature extraction, Random Forest threat classifier"
+requires-python = ">=3.9"
+dependencies = ["scikit-learn>=1.3", "numpy>=1.24", "joblib>=1.3"]
+
+[tool.setuptools.packages.find]
+include = ["sentinelx_ml*"]
+
+[tool.setuptools.package-data]
+sentinelx_ml = ["model/*.joblib", "model/*.json"]

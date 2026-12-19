@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SentinelXSignedThreatBundle",
+  "type": "object",
+  "required": ["bundle", "signature_b64", "public_key_pem"],
+  "properties": {
+    "bundle": {
+      "type": "object",
+      "required": ["bundle_version", "generated_at", "indicators"],
+      "properties": {
+        "bundle_version": { "type": "integer", "minimum": 1 },
+        "generated_at": { "type": "string" },
+        "indicators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["indicator_type", "indicator_hash", "hash_prefix", "category", "trust_tier"],
+            "properties": {
+              "indicator_type": { "enum": ["DOMAIN_HASH", "APK_SHA256"] },
+              "indicator_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "hash_prefix": { "type": "string", "pattern": "^[0-9a-f]{6}$" },
+              "signing_cert_hash": { "type": ["string", "null"] },
+              "category": { "type": "string" },
+              "trust_tier": { "enum": ["KNOWN_BAD", "LIKELY", "SUSPICIOUS"] },
+              "independent_block_count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "signature_b64": { "type": "string" },
+    "public_key_pem": { "type": "string" }
+  }
+}
