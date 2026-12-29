@@ -251,6 +251,45 @@ st.markdown(
         font-weight: 600;
         margin-bottom: 10px;
     }
+    .ai-card {
+        background: #ffffff;
+        border: 1px solid #bfdbfe;
+        border-left: 4px solid #2563eb;
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin: 10px 0 14px 0;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.06);
+    }
+    .ai-pill-live {
+        display: inline-block;
+        background: #ecfdf5;
+        color: #065f46 !important;
+        border: 1px solid #a7f3d0;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        margin-right: 6px;
+    }
+    .ai-pill-fallback {
+        display: inline-block;
+        background: #eff6ff;
+        color: #1e40af !important;
+        border: 1px solid #bfdbfe;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        margin-right: 6px;
+    }
+    .ai-source-chip {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -269,8 +308,8 @@ def api_get(path: str, params: dict | None = None):
     return r.json()
 
 
-def api_post(path: str, body: dict | None = None):
-    r = requests.post(f"{API_BASE}{path}", json=body, headers=auth_headers(), timeout=20)
+def api_post(path: str, body: dict | None = None, timeout: int = 20):
+    r = requests.post(f"{API_BASE}{path}", json=body, headers=auth_headers(), timeout=timeout)
     if r.status_code >= 400:
         try:
             detail = r.json().get("detail", r.text)
@@ -278,6 +317,83 @@ def api_post(path: str, body: dict | None = None):
             detail = r.text
         raise RuntimeError(detail)
     return r.json()
+
+
+def render_ai_explanation_panel(resp: dict) -> None:
+    """Render structured AI threat explanation, preventive actions, uncertainty & RAG sources."""
+    exp = resp.get("explanation") or {}
+    verdict = resp.get("original_verdict") or {}
+    sources = resp.get("sources") or []
+    metrics = resp.get("context_metrics") or {}
+
+    mode_badge = (
+        f"<span class='ai-pill-live'>● Live LLM ({resp.get('model_used') or resp.get('provider')})</span>"
+        if resp.get("llm_used")
+        else "<span class='ai-pill-fallback'>● Grounded Offline Fallback (Set OPENROUTER_API_KEY for Live LLM)</span>"
+    )
+    verdict_badge = (
+        f"<span class='ai-pill-live'>Verdict Preserved: {verdict.get('status', 'UNKNOWN')} / {verdict.get('action', 'WARN')}</span>"
+    )
+
+    st.markdown(
+        f"""
+        <div class="ai-card">
+            <div style="margin-bottom:8px;">{mode_badge}{verdict_badge}</div>
+            <div style="font-size:16px; font-weight:800; color:#0f172a; margin-bottom:6px;">🤖 {exp.get('headline', 'AI Threat Explanation')}</div>
+            <div style="font-size:13.5px; color:#1e293b; line-height:1.55;">{exp.get('plain_language_summary', '')}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if resp.get("injection_detected"):
+        st.warning("Security Guardrail: Untrusted prompt-injection text was detected inside the scanned item and safely isolated as data.")
+
+    if exp.get("uncertainty_note") or exp.get("uncertainty_level") in {"medium", "high"}:
+        st.info(
+            f"**Uncertainty ({str(exp.get('uncertainty_level', 'medium')).upper()}):** "
+            f"{exp.get('uncertainty_note') or 'Evidence is limited; independently verify before acting.'}"
+        )
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("##### 🔍 Risk Indicators Explained")
+        indicators = exp.get("risk_indicators") or []
+        if indicators:
+            for ind in indicators:
+                sev = str(ind.get("severity", "medium")).upper()
+                st.markdown(f"- **[{sev}] {ind.get('indicator', '')}** — {ind.get('plain_meaning', '')}")
+        else:
+            for reason in exp.get("why_flagged") or []:
+                st.markdown(f"- {reason}")
+
+    with c2:
+        st.markdown("##### ✅ Recommended Preventive Actions")
+        for act in exp.get("recommended_actions") or []:
+            st.markdown(f"- {act}")
+
+    if sources:
+        with st.expander(f"📚 Supporting Knowledge Sources ({len(sources)})", expanded=False):
+            for s in sources:
+                st.markdown(
+                    f"""
+                    <div class="ai-source-chip">
+                        <b>[{s.get('chunk_id')}] {s.get('title')}</b> — {s.get('section')}
+                        <span style="color:#64748b;">(relevance: {s.get('score')})</span><br/>
+                        <span style="color:#475569;">Source: {s.get('source_reference')}</span><br/>
+                        <span>{s.get('excerpt')}</span>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+    st.caption(
+        f"Strategy: `{resp.get('strategy')}` • Prompt: `{resp.get('prompt_version')}` • "
+        f"Audience: `{resp.get('audience')}` • Context Tokens: `{metrics.get('estimated_tokens', 0)}/{metrics.get('max_token_budget', 2600)}` • "
+        f"Privacy Redactions: `{metrics.get('redactions_applied', 0)}` • Latency: `{resp.get('latency_ms', 0)} ms`"
+    )
+    if not resp.get("llm_used") and resp.get("fallback_reason"):
+        st.caption(f"Fallback note: {resp.get('fallback_reason')}")
 
 
 # ------------------------------------------------------------------ Check Backend Connectivity
@@ -420,7 +536,7 @@ if pending_items:
 
 nav = st.sidebar.radio(
     "Menu",
-    ["Protection", "Scan History", "Evidence Book", "Account & Permissions"],
+    ["Protection", "AI Security Assistant", "Scan History", "Evidence Book", "Account & Permissions"],
     label_visibility="collapsed",
 )
 
@@ -445,7 +561,7 @@ if pending_items:
             """,
             unsafe_allow_html=True,
         )
-        b1, b2, _ = st.columns([1.2, 1.5, 2.3])
+        b1, b2, b3, _ = st.columns([1.2, 1.4, 1.4, 1.0])
         if b1.button("🛑 Block & Protect", key=f"blk_{item['id']}", type="primary", use_container_width=True):
             api_post(f"/api/interventions/{item['id']}/decide", {"decision": "BLOCK"})
             st.success("Blocked and recorded in Evidence Book.")
@@ -454,6 +570,31 @@ if pending_items:
             api_post(f"/api/interventions/{item['id']}/decide", {"decision": "ALLOW"})
             st.info("Allowed for your use. Stored in Evidence Book so other users still receive a safety warning.")
             st.rerun()
+        if b3.button("🤖 Explain This Threat", key=f"exp_{item['id']}", use_container_width=True):
+            try:
+                ai_exp = api_post(
+                    "/api/ai/explain",
+                    {
+                        "scan_result": {
+                            "url": item["source_path_or_url"],
+                            "source_type": item.get("source_type"),
+                            "status": "MALICIOUS" if int(item.get("risk_score", 0)) >= 85 else "SUSPICIOUS",
+                            "risk_score": item.get("risk_score", 90),
+                            "threat_type": item.get("threat_type"),
+                            "action": "BLOCK",
+                            "community_flagged": item.get("community_flagged", False),
+                            "reasons": [item.get("message", item.get("title", ""))],
+                        },
+                        "strategy": "rag",
+                        "audience": "non_technical",
+                    },
+                    timeout=35,
+                )
+                st.session_state[f"popup_ai_{item['id']}"] = ai_exp
+            except Exception as exc:
+                st.warning(f"AI explanation unavailable: {exc}")
+        if st.session_state.get(f"popup_ai_{item['id']}"):
+            render_ai_explanation_panel(st.session_state[f"popup_ai_{item['id']}"])
 
 
 # ================================================================== VIEW 1: PROTECTION (VPN CIRCLE + 2 MODES ONLY)
@@ -569,6 +710,8 @@ if nav == "Protection":
             if st.form_submit_button("Check Link Now", type="primary", use_container_width=True) and test_url.strip():
                 with st.spinner("Analyzing link with Evidence Book + AI models..."):
                     res = api_post("/api/scan", {"url": test_url.strip(), "source": "live_input", "mode": current_mode})
+                st.session_state["last_live_scan"] = res
+                st.session_state.pop("last_live_scan_ai", None)
                 if res["status"] in {"MALICIOUS", "SUSPICIOUS"}:
                     reason_text = (res.get("reasons") or ["Suspicious or unauthorized scam link detected"])[0]
                     api_post(
@@ -601,6 +744,8 @@ if nav == "Protection":
                 )
                 r.raise_for_status()
                 fres = r.json()
+            st.session_state["last_live_scan"] = fres
+            st.session_state.pop("last_live_scan_ai", None)
             if fres["status"] in {"MALICIOUS", "SUSPICIOUS"}:
                 reason_text = (fres.get("reasons") or ["Malicious or suspicious document structure / embedded link detected"])[0]
                 api_post(
@@ -619,6 +764,21 @@ if nav == "Protection":
                     f"Safe — `{uploaded_doc.name}` passed inspection (Risk: {fres['risk_score']}%, "
                     f"Embedded links tracked for delayed recheck: {fres.get('embedded_urls_count', 0)})."
                 )
+
+    if st.session_state.get("last_live_scan"):
+        last_scan = st.session_state["last_live_scan"]
+        if st.button("🤖 Explain Latest Scan Result", key="btn_explain_latest_live", use_container_width=True):
+            with st.spinner("Generating grounded AI threat explanation..."):
+                try:
+                    st.session_state["last_live_scan_ai"] = api_post(
+                        "/api/ai/explain",
+                        {"scan_result": last_scan, "strategy": "rag", "audience": "non_technical"},
+                        timeout=35,
+                    )
+                except Exception as exc:
+                    st.warning(f"AI explanation unavailable: {exc}")
+        if st.session_state.get("last_live_scan_ai"):
+            render_ai_explanation_panel(st.session_state["last_live_scan_ai"])
 
     st.markdown("</div>", unsafe_allow_html=True)
 
@@ -651,6 +811,230 @@ if nav == "Protection":
             st.rerun()
 
 
+# ================================================================== VIEW 1B: AI SECURITY ASSISTANT
+elif nav == "AI Security Assistant":
+    st.markdown("### 🤖 AI Security Assistant")
+    st.caption(
+        "Read-only, evidence-grounded cybersecurity assistant. Explains detected threats in plain language, "
+        "summarizes telemetry, and answers security questions using SentinelX tools and a verified knowledge base. "
+        "Never overrides detection verdicts."
+    )
+
+    try:
+        ai_status = api_get("/api/ai/status")
+    except Exception as exc:
+        st.warning(f"AI Assistant status endpoint is currently unavailable ({exc}). Core SentinelX protection continues unaffected.")
+        ai_status = {}
+
+    llm_info = ai_status.get("llm") or {}
+    rag_info = ai_status.get("rag") or {}
+    s1, s2, s3, s4 = st.columns(4)
+    s1.markdown(
+        f"<div class='guard-pill'><div style='font-weight:700;'>LLM Mode</div>"
+        f"<div class='{'guard-dot-on' if llm_info.get('live_llm_ready') else 'guard-dot-off'}'>"
+        f"{'● Live (' + str(llm_info.get('provider', 'openrouter')) + ')' if llm_info.get('live_llm_ready') else '● Grounded Fallback'}</div></div>",
+        unsafe_allow_html=True,
+    )
+    s2.markdown(
+        f"<div class='guard-pill'><div style='font-weight:700;'>Configured Model</div>"
+        f"<div style='font-size:12px; color:#334155;'>{llm_info.get('model', 'openrouter/free')}</div></div>",
+        unsafe_allow_html=True,
+    )
+    s3.markdown(
+        f"<div class='guard-pill'><div style='font-weight:700;'>RAG Knowledge Base</div>"
+        f"<div class='guard-dot-on'>{rag_info.get('document_count', 0)} docs • {rag_info.get('chunk_count', 0)} chunks</div></div>",
+        unsafe_allow_html=True,
+    )
+    s4.markdown(
+        f"<div class='guard-pill'><div style='font-weight:700;'>Read-Only Tools</div>"
+        f"<div class='guard-dot-on'>{len(ai_status.get('read_only_tools') or [])} Controlled Tools</div></div>",
+        unsafe_allow_html=True,
+    )
+
+    if not llm_info.get("live_llm_ready"):
+        st.info(
+            "Running in **Grounded Offline Fallback Mode** (no `OPENROUTER_API_KEY` detected). "
+            "RAG citations, read-only tools, PII redaction, and structured threat explanations still work locally. "
+            "Add `OPENROUTER_API_KEY` to `.env` to enable live free-tier LLM reasoning."
+        )
+
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+    opt_c1, opt_c2 = st.columns(2)
+    ai_strategy = opt_c1.selectbox(
+        "Prompting Strategy",
+        options=["rag", "few_shot", "zero_shot"],
+        format_func=lambda x: {
+            "rag": "RAG-Assisted (Knowledge Base + Citations)",
+            "few_shot": "Few-Shot Prompting",
+            "zero_shot": "Zero-Shot Prompting",
+        }[x],
+    )
+    ai_audience = opt_c2.selectbox(
+        "Explanation Style",
+        options=["non_technical", "technical"],
+        format_func=lambda x: "Simple Non-Technical English" if x == "non_technical" else "Technical Security Analyst",
+    )
+
+    tab_chat, tab_explain, tab_summary, tab_kb = st.tabs(
+        ["💬 Context-Aware Chatbot", "🔍 Explain This Threat", "📊 AI Threat Summary", "📚 Knowledge Sources"]
+    )
+
+    with tab_chat:
+        st.markdown("Ask about recent scans, risk scores, alerts, Evidence Book entries, or what to do after a suspicious link/file.")
+        if "ai_chat_messages" not in st.session_state:
+            st.session_state["ai_chat_messages"] = []
+
+        for msg in st.session_state["ai_chat_messages"]:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+                if msg.get("actions"):
+                    st.markdown("**Recommended Preventive Actions:**")
+                    for a in msg["actions"]:
+                        st.markdown(f"- {a}")
+                if msg.get("tools"):
+                    st.caption("Read-only tools used: " + ", ".join(f"`{t['tool_name']}`" for t in msg["tools"]))
+                if msg.get("sources"):
+                    with st.expander(f"Supporting Knowledge Sources ({len(msg['sources'])})"):
+                        for src in msg["sources"]:
+                            st.markdown(f"- **[{src['chunk_id']}] {src['title']} — {src['section']}** *(score {src['score']})*: {src['excerpt']}")
+
+        user_q = st.chat_input("Ask SentinelX AI (e.g., 'Summarize my recent threats' or 'What is a homoglyph attack?')")
+        if user_q:
+            st.session_state["ai_chat_messages"].append({"role": "user", "content": user_q})
+            prior_turns = [
+                {"role": m["role"], "content": m["content"]}
+                for m in st.session_state["ai_chat_messages"][:-1][-6:]
+            ]
+            with st.spinner("Consulting read-only SentinelX tools and knowledge base..."):
+                try:
+                    c_res = api_post(
+                        "/api/ai/chat",
+                        {
+                            "message": user_q,
+                            "conversation_history": prior_turns,
+                            "active_scan_context": st.session_state.get("last_live_scan"),
+                            "strategy": ai_strategy,
+                            "audience": ai_audience,
+                            "enable_tools": True,
+                        },
+                        timeout=40,
+                    )
+                    rep = c_res.get("reply") or {}
+                    answer_md = rep.get("answer", "")
+                    if c_res.get("injection_blocked"):
+                        answer_md = f"🛡️ **Prompt-Injection Guardrail Triggered:** {answer_md}"
+                    if rep.get("uncertainty_note"):
+                        answer_md += f"\n\n*Uncertainty note: {rep['uncertainty_note']}*"
+                    st.session_state["ai_chat_messages"].append(
+                        {
+                            "role": "assistant",
+                            "content": answer_md,
+                            "actions": rep.get("recommended_actions") or [],
+                            "tools": c_res.get("tools_used") or [],
+                            "sources": c_res.get("sources") or [],
+                        }
+                    )
+                except Exception as exc:
+                    st.session_state["ai_chat_messages"].append(
+                        {"role": "assistant", "content": f"Assistant unavailable: {exc}"}
+                    )
+            st.rerun()
+
+        if st.session_state["ai_chat_messages"]:
+            if st.button("Clear Chat History"):
+                st.session_state["ai_chat_messages"] = []
+                st.rerun()
+
+    with tab_explain:
+        st.markdown("Select any recorded scan from SentinelX history to get a plain-language threat explanation and preventive actions.")
+        recent_hist = api_get("/api/history", params={"limit": 50}).get("history", [])
+        if recent_hist:
+            options = {
+                f"[{h.get('threat_status')} • {h.get('risk_score')}%] {str(h.get('url', ''))[:80]} ({h.get('scan_id')})": h
+                for h in recent_hist
+            }
+            chosen_label = st.selectbox("Recorded Scan to Explain", list(options.keys()))
+            chosen = options[chosen_label]
+            if st.button("🤖 Explain Selected Threat", type="primary", use_container_width=True):
+                with st.spinner("Analyzing threat indicators and retrieving security references..."):
+                    exp_resp = api_post(
+                        "/api/ai/explain",
+                        {
+                            "scan_id": chosen.get("scan_id"),
+                            "strategy": ai_strategy,
+                            "audience": ai_audience,
+                            "include_history": True,
+                        },
+                        timeout=35,
+                    )
+                    st.session_state["assistant_explain_resp"] = exp_resp
+            if st.session_state.get("assistant_explain_resp"):
+                render_ai_explanation_panel(st.session_state["assistant_explain_resp"])
+        else:
+            st.info("No scan records yet. Run a Live Threat Check under Protection first, then return here to explain it.")
+
+    with tab_summary:
+        st.markdown("Generate a grounded summary of recent detections, open alerts, Evidence Book entries, and hash-chain integrity.")
+        sum_limit = st.slider("Recent Scans to Include", min_value=5, max_value=100, value=25, step=5)
+        if st.button("📊 Generate AI Threat Summary", type="primary", use_container_width=True):
+            with st.spinner("Aggregating authorized SentinelX telemetry..."):
+                st.session_state["assistant_summary_resp"] = api_post(
+                    "/api/ai/summary",
+                    {"limit": int(sum_limit), "strategy": ai_strategy, "audience": ai_audience},
+                    timeout=35,
+                )
+        s_resp = st.session_state.get("assistant_summary_resp")
+        if s_resp:
+            summ = s_resp.get("summary") or {}
+            st.markdown(
+                f"""
+                <div class="ai-card">
+                    <div style="font-size:15px; font-weight:800;">Overall Risk Level: {summ.get('overall_risk_level', 'LOW')}</div>
+                    <div style="margin-top:6px; font-size:13.5px; color:#1e293b;">{summ.get('executive_summary', '')}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            sc1, sc2 = st.columns(2)
+            with sc1:
+                st.markdown("##### Key Findings")
+                for kf in summ.get("key_findings") or []:
+                    st.markdown(f"- {kf}")
+            with sc2:
+                st.markdown("##### Top Preventive Actions")
+                for pa in summ.get("top_preventive_actions") or []:
+                    st.markdown(f"- {pa}")
+            if s_resp.get("sources"):
+                with st.expander(f"📚 Supporting Knowledge Sources ({len(s_resp['sources'])})"):
+                    for src in s_resp["sources"]:
+                        st.markdown(f"- **[{src['chunk_id']}] {src['title']} — {src['section']}**: {src['excerpt']}")
+            st.caption(
+                f"Mode: `{s_resp.get('mode')}` • Strategy: `{s_resp.get('strategy')}` • Latency: `{s_resp.get('latency_ms', 0)} ms`"
+            )
+
+    with tab_kb:
+        st.markdown("Search SentinelX's verified local cybersecurity knowledge base (used by the RAG pipeline).")
+        kb_q = st.text_input("Search Knowledge Base", placeholder="e.g., homoglyph punycode, malicious PDF JavaScript, UPI QR scam")
+        if st.button("Search Verified Knowledge Base", use_container_width=True) and kb_q.strip():
+            kb_res = api_post("/api/ai/rag/search", {"query": kb_q.strip(), "top_k": 4})
+            hits = kb_res.get("results") or []
+            if hits:
+                for h in hits:
+                    st.markdown(
+                        f"""
+                        <div class="ai-source-chip">
+                            <b>[{h['chunk_id']}] {h['title']}</b> — {h['section']}
+                            <span style="color:#059669; font-weight:700;">(relevance {h['score']})</span><br/>
+                            <span style="color:#64748b;">Ref: {h['source_reference']}</span><br/>
+                            <span>{h['excerpt']}</span>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+            else:
+                st.info("No relevant excerpts matched that query above the relevance threshold.")
+
+
 # ================================================================== VIEW 2: SCAN HISTORY (EXACT PATH / LINK)
 elif nav == "Scan History":
     st.markdown("### 🕒 Scan & Detection History")
@@ -669,6 +1053,24 @@ elif nav == "Scan History":
         df = pd.DataFrame(hist)[["scan_time", "url", "source_type", "threat_status", "risk_score", "action"]]
         df.columns = ["Time (UTC)", "Source File Path / Link", "Trigger", "Status", "Risk %", "Action Taken"]
         st.dataframe(df, use_container_width=True, hide_index=True)
+
+        st.markdown("#### 🤖 Explain a Recorded Scan")
+        hist_opts = {
+            f"[{h.get('threat_status')} • {h.get('risk_score')}%] {str(h.get('url', ''))[:80]} ({h.get('scan_id')})": h.get("scan_id")
+            for h in hist[:50]
+        }
+        sel_hist_lbl = st.selectbox("Choose scan record", list(hist_opts.keys()), key="hist_explain_sel")
+        if st.button("🤖 Explain This Threat", key="hist_explain_btn"):
+            try:
+                st.session_state["hist_explain_resp"] = api_post(
+                    "/api/ai/explain",
+                    {"scan_id": hist_opts[sel_hist_lbl], "strategy": "rag", "audience": "non_technical"},
+                    timeout=35,
+                )
+            except Exception as exc:
+                st.warning(f"AI explanation unavailable: {exc}")
+        if st.session_state.get("hist_explain_resp"):
+            render_ai_explanation_panel(st.session_state["hist_explain_resp"])
     else:
         st.info("No detections recorded yet. Background monitors will automatically log events here.")
 
