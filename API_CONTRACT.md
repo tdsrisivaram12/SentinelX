@@ -48,6 +48,17 @@ Base URL (local development): `http://127.0.0.1:8000` (configurable via `SENTINE
 }
 ```
 
-## 2. Preserved Legacy & Companion Endpoints (100% Backwards-Compatible)
+## 2. AI Security Assistant Endpoints (`/api/ai/*`) — Strictly Read-Only & Advisory
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/ai/status` | LLM provider/model config (redacted), free-tier guard, RAG KB stats, prompt versions, read-only tool list |
+| `GET` | `/api/ai/tools` | Controlled read-only LLM tools & Pydantic JSON schemas |
+| `POST` | `/api/ai/rag/search` | Search verified local cybersecurity knowledge base (`top_k`, optional `category`) |
+| `POST` | `/api/ai/explain` | Explain a scan result (`scan_result`, `scan_id`, or `target`) using `zero_shot`, `few_shot`, or `rag` prompting (never overrides verdicts) |
+| `POST` | `/api/ai/summary` | Summarize recent scans, alerts, Evidence Book status, and SHA-256 chain integrity |
+| `POST` | `/api/ai/chat` | Context-aware cybersecurity chatbot with controlled read-only tool calling, RAG, PII redaction, and prompt-injection blocking |
+
+## 3. Preserved Legacy & Companion Endpoints (100% Backwards-Compatible)
 - **Model 1 Real-Time API**: `/api/v1/url/predict`, `/api/v1/url/batch`, `/api/v1/text/scan`, `/api/v1/qr/scan`, `/api/v1/events/click`, `/api/v1/events/unauthorized`, `/api/v1/events/authorization`, `/api/v1/reputation/overrides`, `/api/v1/quarantine`, `/api/v1/monitors/processes`, `/api/v1/monitors/downloads`
 - **SENTINELX1 Cross-Device Server**: `/auth/*`, `/threats/*`, `/pairing/*`, `/monitoring/*`

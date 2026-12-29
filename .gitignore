@@ -34,6 +34,7 @@ android/local.properties
 model1/logs/
 model1/data/quarantine/
 model1/data/cache/
+llm_assistant/rag/index_cache.joblib
 
 # Large training datasets & auto-generated threat feed dumps (see DATASETS.md)
 model1/data/raw/

@@ -49,6 +49,13 @@ from .services.periodic_scanner import PeriodicRescanner
 from .services.risk_engine import MODEL1_VERSION, MODEL2_VERSION, evaluate_document, evaluate_url
 from .services.user_store import UserAndInterventionStore
 
+try:
+    from llm_assistant.config import load_project_env as _load_project_env
+
+    _load_project_env()
+except Exception:
+    pass
+
 MAX_UPLOAD_BYTES = int(os.getenv("SENTINEL_MAX_UPLOAD_BYTES", str(15 * 1024 * 1024)))
 ADMIN_API_KEY = os.getenv("SENTINEL_ADMIN_KEY", "")
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -641,6 +648,14 @@ try:
         from app.main import create_app as _create_p3_app
 
         app.mount("/person3", _create_p3_app())
+except Exception:
+    pass
+
+# 4. Mount SentinelX AI Security Assistant router (/api/ai/*) — strictly read-only & advisory
+try:
+    from .routers.ai_router import router as _ai_router
+
+    app.include_router(_ai_router)
 except Exception:
     pass
 
