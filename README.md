@@ -1,73 +1,51 @@
-# SentinelX-LLM-Enhanced — AI-Assisted Cybersecurity Platform
+# SentinelX — AI-Assisted Unified Cybersecurity Platform
 
-**SentinelX-LLM-Enhanced** is a safe, backwards-compatible AI engineering upgrade of **SENTINEL RURAL X (SentinelX)**—a unified Python cybersecurity platform protecting users from phishing URLs, homoglyph spoofing, malicious PDFs/documents, QR scams, suspicious APKs, and delayed threats.
-
-This enhanced copy preserves **100% of SentinelX's original ML classifiers, Evidence Book, tamper-evident hash chain, APIs, and Streamlit light UI**, while adding a modular, read-only **LLM Security Assistant** featuring:
-- Configurable LLM integration (OpenRouter verified free-tier default + OpenAI-compatible providers) with strict free-tier guard and graceful offline fallback
-- Versioned prompt engineering (system, zero-shot, few-shot, dynamic templates, RAG-assisted, structured JSON validation, prompt-injection safeguards)
-- Context engineering (selective indicator filtering, authorized read-only history, token budgeting, XML untrusted data isolation, pre-request PII & secret redaction)
-- Controlled read-only LLM tool calling (6 validated SentinelX telemetry & knowledge tools)
-- Lightweight local Retrieval-Augmented Generation (RAG) over 8 verified cybersecurity documents (33 chunks, TF-IDF + SVD hybrid cosine index)
-- A genuine 36-case synthetic evaluation framework comparing zero-shot, few-shot, and RAG strategies
+**SentinelX** is an end-to-end Python cybersecurity platform that protects users from phishing URLs, homoglyph spoofing, malicious PDFs and Office documents, QR code scams, suspicious Android APKs, unauthorized background activity, and time-delayed threats—paired with a strictly read-only **LLM Security Assistant** that explains alerts in plain language, summarizes telemetry, and recommends safe preventive actions.
 
 ---
 
-## 1. Original vs. Newly Added Features
+## Key Capabilities
 
-### Original SentinelX Features (100% Preserved)
-| Component | Directory | Capability |
-|---|---|---|
-| Unified FastAPI Backend | `backend/` | Core `/api/*` endpoints, Auth, Device Permissions, Allow/Block Interventions, Risk Decision Engine, Periodic Delayed Rescanner |
-| Light-Theme Streamlit UI | `frontend/`, `.streamlit/` | Account Login/Register, Device Permissions Onboarding, VPN-circle 24/7 & Periodic Shield, Live Link/File Check, Scan History, Community Evidence Book |
-| Central SQLite Evidence Book | `evidence/` | Confirmed threat indicators, exact/normalized/domain/SHA-256 matching, shared-hosting safety, expiry, tamper-evident SHA-256 scan history chain |
-| Model 1 (URL, QR & Real-Time) | `model1/` | 110-feature XGBoost + LightGBM URL/QR classifier, homoglyph & brand-impersonation rules, file inspector, download/process monitors, `/api/v1/*` |
-| Model 2 (Document Analysis) | `model2/` | PDF & multi-format document XGBoost classifier + embedded URL extraction |
-| Member 2 Secondary ML | `sentinelx_ml/` | Random Forest URL classifier for ensemble corroboration |
-| Member 3 & Member 4 Modules | `person3_backend/`, `threat_intelligence/` | Mounted `/person3` activity monitor & curated threat feed ingestion |
-| Cross-Device Companion | `server/`, `android/`, `browser-extension/`, `desktop-agent/` | SENTINELX1 sync routers (`/auth`, `/threats`, `/pairing`, `/monitoring`) & edge clients |
-
-### Newly Added AI Engineering Features (`SentinelX-LLM-Enhanced`)
-| Component | Location | Capability |
-|---|---|---|
-| Configurable LLM Client | `llm_assistant/client.py`, `llm_assistant/config.py` | Lightweight `httpx` client for OpenRouter (`openrouter/free` + `:free` fallbacks), Groq, Ollama, Gemini/OpenAI-compatible APIs; `LLM_ALLOW_PAID_MODELS=false` guard; retries, timeouts & deterministic offline fallback |
-| Versioned Prompt Engine | `llm_assistant/prompts.py` | Prompt versions (`v1.0.0`, `v1.1.0`), system prompts, zero-shot, few-shot, RAG-assisted & audience-adapted templates, strict Pydantic JSON validation |
-| Context Engineering & Redaction | `llm_assistant/context_builder.py`, `llm_assistant/redactor.py` | Allowlisted threat indicator extraction, authorized read-only history, `TokenBudgetManager`, XML untrusted boundary tags, automatic PII/secret/API-key/local-path scrubbing before external calls |
-| Prompt Injection Safeguards | `llm_assistant/security.py` | URL-decoded + raw injection detection (override, exfiltration, SQL/shell abuse, delimiter breakout), untrusted data isolation, output verdict-preservation & secret-leak guardrails |
-| Controlled Read-Only Tools | `llm_assistant/tools.py` | 6 allowlisted, Pydantic-validated read-only tools exposed via OpenAI/OpenRouter `tools` JSON schema with output redaction |
-| Lightweight Local RAG | `llm_assistant/rag/`, `llm_assistant/knowledge_base/` | 8 curated public-standard cybersecurity guides (33 overlapping section chunks), local hybrid TF-IDF + `TruncatedSVD` cosine vector store with SHA-256 cache invalidation & `[KB-XX#cY]` citations |
-| AI REST API Router | `backend/routers/ai_router.py` | `/api/ai/status`, `/api/ai/tools`, `/api/ai/rag/search`, `/api/ai/explain`, `/api/ai/summary`, `/api/ai/chat` |
-| Streamlit AI UI Integration | `frontend/app.py` | Dedicated **AI Security Assistant** tab (Chatbot, Explain Threat, Threat Summary, Knowledge Search) + inline **Explain This Threat** buttons in Live Popups, Live Checks, and Scan History |
-| 36-Case Evaluation Framework | `evaluation/evaluator.py`, `evaluation/test_cases.json` | Automated evaluation of answer correctness, context relevance, groundedness, hallucination rate, JSON validity, latency, prompt-injection resistance, and tool selection |
+- **Multi-Layer Threat Detection:** Combines a tamper-evident SQLite **Evidence Book**, a 110-feature **XGBoost + LightGBM** URL/QR classifier, deterministic security rules (IDN/Punycode homoglyph detection, brand impersonation, dangerous OS protocols, reputation lists), a **Random Forest** secondary URL corroborator, and a **PDF/Document XGBoost** classifier with embedded-link extraction.
+- **Proactive Background & Delayed Threat Protection:** Supports **24/7 Live Protection** and **Periodic Mode**, automatically rechecking previously scanned links and document URLs to detect delayed weaponization (`NO_THREAT_DETECTED` -> `MALICIOUS`).
+- **Tamper-Evident Audit Logging:** Chains every scan record in SQLite with SHA-256 (`entry_hash = SHA-256(prev_hash | payload)`) so log integrity can be cryptographically verified via `/api/history/verify`.
+- **Read-Only AI Security Assistant:** Explains why a URL, document, QR code, APK, or alert was flagged, communicates uncertainty honestly when evidence is limited (`UNKNOWN`), summarizes recent threats, and answers security questions—while **never overriding** authoritative detection verdicts or executing autonomous actions.
+- **Privacy-First Context Engineering & Guardrails:** Strips API keys, Bearer/JWT tokens, sensitive URL query parameters, emails, phone numbers, card-like numbers, and local OS usernames before external LLM calls; isolates untrusted scan content in XML boundary tags; and blocks direct/URL-encoded prompt-injection attacks.
+- **Controlled Tool Calling & Local RAG:** Exposes 6 Pydantic-validated read-only SentinelX tools via OpenAI/OpenRouter tool schemas and retrieves cited cybersecurity guidance (`[KB-XX#cY]`) from an offline hybrid TF-IDF + SVD local vector store over 8 curated security guides (33 chunks).
+- **Zero-Cost Free-Tier LLM Support with Offline Fallback:** Integrates with OpenRouter's verified free-tier router (`openrouter/free` + `:free` fallback pool) and any OpenAI-compatible provider (Groq, Ollama, Gemini/OpenAI-compatible) via lightweight `httpx`, enforces `LLM_ALLOW_PAID_MODELS=false` by default, and degrades gracefully to an evidence-grounded offline fallback if credentials are absent or the API fails.
+- **36-Case Automated Evaluation Framework:** Evaluates answer correctness, RAG context relevance, groundedness, hallucination rate, structured JSON validity, latency, prompt-injection resistance, and read-only tool selection across zero-shot, few-shot, and RAG strategies.
 
 ---
 
-## 2. Architecture Diagram
+## System Architecture
 
 ```mermaid
 flowchart TB
-    User["User (Streamlit Light UI / REST API)"] --> UI["frontend/app.py (Protection + AI Security Assistant)"]
+    User["User (Streamlit Dashboard / REST API)"] --> UI["frontend/app.py (Protection + AI Security Assistant)"]
     UI --> API["backend/main.py (Unified FastAPI Backend)"]
 
-    subgraph Core["Original Authoritative Detection Pipeline (Unchanged)"]
+    subgraph Detection["Authoritative Detection & Evidence Pipeline"]
         API --> Risk["backend/services/risk_engine.py"]
-        Risk --> EB["evidence/evidence_book.py (SQLite + SHA-256 Chain)"]
-        Risk --> M1["model1/ (URL & QR XGBoost + Rules)"]
-        Risk --> M2["model2/ (PDF & Doc XGBoost)"]
-        Risk --> RF["sentinelx_ml/ (Secondary RF Corroboration)"]
+        Risk --> EB["evidence/evidence_book.py (SQLite + SHA-256 Hash Chain)"]
+        Risk --> URLML["model1/ (URL & QR XGBoost/LightGBM + Security Rules)"]
+        Risk --> DocML["model2/ (PDF & Document XGBoost + URL Extractor)"]
+        Risk --> RFML["sentinelx_ml/ (Secondary Random Forest URL Corroborator)"]
+        API --> Periodic["backend/services/periodic_scanner.py (Delayed Threat Rescanner)"]
+        API --> Feeds["threat_intelligence/ (Curated Threat Feed Sync)"]
     end
 
-    subgraph AI["New Read-Only AI Security Assistant (llm_assistant/)"]
+    subgraph Assistant["Read-Only AI Security Assistant (llm_assistant/)"]
         API --> AIRouter["backend/routers/ai_router.py (/api/ai/*)"]
         AIRouter --> Service["SecurityAssistantService"]
-        Service --> Sec["security.py (Injection Detection + Verdict Guard)"]
+        Service --> Guard["security.py (Injection Defense + Verdict Preservation)"]
         Service --> Ctx["context_builder.py + redactor.py (Filter, Redact, Token Budget)"]
-        Service --> RAG["rag/ (8 KB Docs -> 33 Chunks -> TF-IDF + SVD Store)"]
-        Service --> Tools["tools.py (6 Read-Only Validated Tools)"]
-        Tools -. "Read-Only Queries" .-> EB
+        Service --> RAG["rag/ (8 Security Guides -> 33 Chunks -> Local Hybrid Vector Store)"]
+        Service --> Tools["tools.py (6 Validated Read-Only Tools)"]
+        Tools -. "Read-Only Lookups" .-> EB
         Tools -. "Read-Only Search" .-> RAG
         Service --> Prompts["prompts.py (v1.0.0 / v1.1.0: Zero-Shot, Few-Shot, RAG)"]
         Prompts --> Client["client.py (httpx -> OpenRouter Free Tier / Compatible LLM)"]
-        Client -. "Timeout / No Key / Guardrail Reject" .-> Fallback["Evidence-Grounded Deterministic Fallback"]
+        Client -. "No Key / Timeout / Guardrail Reject" .-> Fallback["Evidence-Grounded Offline Fallback"]
     end
 
     Eval["evaluation/evaluator.py (36 Synthetic Cases)"] --> Service
@@ -75,164 +53,74 @@ flowchart TB
 
 ---
 
-## 3. Installation Guide
+## Project Structure
 
-> **Safety Note:** Always use an isolated virtual environment inside `SentinelX-LLM-Enhanced`. Do not modify global Python installations.
-
-```powershell
-# 1. Navigate to the enhanced project directory
-Set-Location "C:\Users\tdsri\SentinelX-LLM-Enhanced"
-
-# 2. Create an isolated Python virtual environment
-python -m venv .venv
-
-# 3. Activate the virtual environment (Windows PowerShell)
-.\.venv\Scripts\Activate.ps1
-
-# 4. Install dependencies (reuses lightweight httpx, pydantic, scikit-learn; adds python-dotenv)
-pip install --prefer-binary -r requirements.txt
-
-# 5. Verify dependency compatibility
-pip check
-```
-
-> **Dependency Compatibility Note:** `requirements.txt` pins `scikit-learn>=1.5.0,<1.10.0` (tested with `scikit-learn==1.9.1`) so the pre-trained `sentinelx_ml/model/sentinelx_url_rf.joblib` and `model1/models/url_text_stack.joblib` artifacts unpickle cleanly without Cython tree signature errors.
+| Path | Responsibility |
+|---|---|
+| `backend/` | Unified FastAPI server, Pydantic schemas, Risk Decision Engine, Periodic Delayed Rescanner, user/intervention SQLite store, and `/api/ai/*` router |
+| `frontend/` & `.streamlit/` | Light-theme Streamlit web app (Authentication, Device Permissions, 24/7 & Periodic Protection Shield, Live Link/File Scanner, Instant Allow/Block Popups, inline **Explain This Threat**, **AI Security Assistant** tab, Scan History, Community Evidence Book) |
+| `evidence/` | Central SQLite Evidence Book (confirmed indicators, exact/normalized/domain/SHA-256 matching, shared-hosting safety, expiry, tamper-evident SHA-256 scan history chain) |
+| `model1/` | Primary 110-feature URL & QR XGBoost/LightGBM threat classifier, homoglyph & brand-spoofing analyzers, static file/APK inspector, process/download monitors, and browser extension |
+| `model2/` | PDF & multi-format document static/ML threat classifier (XGBoost) with embedded URL extraction |
+| `sentinelx_ml/` | Secondary Random Forest URL classifier used for ensemble corroboration |
+| `person3_backend/` | Companion activity monitoring, regex guard, and process correlation service (mounted at `/person3`) |
+| `threat_intelligence/` | Threat feed ingestion, normalization, trust scoring, anti-poisoning, and expiry management |
+| `llm_assistant/` | Modular read-only AI Security Assistant: LLM client, versioned prompts, context builder, PII/secret redactor, prompt-injection & verdict guardrails, 6 read-only tools, local hybrid RAG vector store, and 8 verified cybersecurity knowledge guides |
+| `evaluation/` | 36-case harmless synthetic benchmark (`test_cases.json`), automated evaluator (`evaluator.py`), and generated evaluation reports |
+| `server/`, `android/`, `browser-extension/`, `desktop-agent/`, `shared/` | Cross-device companion sync server, Android Kotlin VPN/APK module, browser extension, and desktop agent |
+| `tests/` | Automated unit and end-to-end integration test suites covering detection engines, Evidence Book, API routes, and the LLM assistant |
 
 ---
 
-## 4. Environment Configuration
+## How the Platform Works
 
-Copy `.env.example` to `.env` (never commit `.env` or API keys to Git):
+### 1. Authoritative Threat Detection Workflow
+1. **Evidence Book Lookup:** Checks confirmed threat indicators by exact URL, normalized URL, SHA-256 hash, or non-shared-host domain.
+2. **ML + Deterministic Rules:** Runs the 110-feature XGBoost/LightGBM classifier alongside homoglyph/IDN detection, brand similarity checks, dangerous protocol rules (`ms-msdt:`, `javascript:`, `search-ms:`), and secondary Random Forest corroboration. Documents run through the PDF/document XGBoost engine and extract embedded URLs for recursive inspection.
+3. **Audit & Delayed Monitoring:** Every scan is logged into the SHA-256 hash-chained `scan_history` table; unseen suspicious/malicious URLs are queued as `UNVERIFIED` candidate reports (preventing Evidence Book poisoning) and enrolled in `monitored_urls` for periodic delayed rechecks.
 
-```powershell
-Copy-Item .env.example .env
-```
+### 2. AI Security Assistant Workflow
+1. **Input & Security Screening:** Receives a read-only scan snapshot or chat message and scans raw + URL-decoded text for prompt-injection attacks (`security.py`). High-risk chat attacks are blocked immediately before touching tools or the LLM.
+2. **Context Engineering & Privacy Redaction:** Keeps only allowlisted high-signal scan indicators (dropping noisy debug blobs), optionally fetches authorized read-only history from `EvidenceBook` (never touching user account/password tables), redacts API keys/tokens/emails/phones/local user paths (`redactor.py`), isolates untrusted content inside `<UNTRUSTED_SCAN_DATA>` / `<UNTRUSTED_USER_MESSAGE>` tags, and enforces `TokenBudgetManager` caps (`<= 2600` tokens).
+3. **Retrieval-Augmented Generation (RAG):** Queries 33 section-aware overlapping chunks across 8 curated cybersecurity documents (`KB-01`–`KB-08` grounded in CISA, NIST, OWASP, Unicode TR36, and FTC guidance) via a local word+char TF-IDF + L2-normalized `TruncatedSVD` cosine vector store with SHA-256 cache invalidation and `[KB-XX#cY]` citations.
+4. **Versioned Prompting & Controlled Tool Calling:** Builds versioned (`v1.0.0` / `v1.1.0`) `zero_shot`, `few_shot`, or `rag` prompts adapted for `non_technical` or `technical` audiences, calls the configured LLM with 6 read-only tool schemas (up to 3 tool rounds), validates strict Pydantic JSON responses, strips hallucinated citations, and rejects any output attempting to contradict a `MALICIOUS`/`BLOCK` verdict.
+5. **Graceful Fallback:** When `OPENROUTER_API_KEY` is not set or an upstream API error/timeout occurs, returns an explicitly labeled `mode="fallback_no_llm"` structured response backed by the exact scan verdict, read-only tools, and RAG sources.
 
-| Variable | Default | Purpose |
+---
+
+## Controlled Read-Only LLM Tools
+
+| Tool Name | Purpose | Security Controls |
 |---|---|---|
-| `SENTINEL_HOST` / `SENTINEL_PORT` | `127.0.0.1` / `8000` | Unified FastAPI host and port |
-| `SENTINEL_API_URL` | `http://127.0.0.1:8000` | Backend URL used by Streamlit frontend |
-| `SENTINEL_EVIDENCE_DB` | `evidence/sentinel_rural_x.db` | SQLite Evidence Book path |
-| `LLM_ENABLED` | `true` | Toggle live remote LLM requests (`false` forces offline fallback) |
-| `LLM_PROVIDER` | `openrouter` | `openrouter`, `groq`, `ollama`, `gemini_compatible`, or `openai_compatible` |
-| `LLM_API_BASE_URL` | `https://openrouter.ai/api/v1` | OpenAI-compatible `/chat/completions` base URL |
-| `OPENROUTER_API_KEY` | *(empty)* | Free OpenRouter API key from `https://openrouter.ai/keys` |
-| `LLM_MODEL` | `openrouter/free` | Verified \$0 OpenRouter free-models auto-router (or any `:free` model) |
-| `LLM_FALLBACK_MODELS` | `meta-llama/llama-3.3-70b-instruct:free,...` | Ordered `:free` fallback models if rate-limited |
-| `LLM_ALLOW_PAID_MODELS` | `false` | **Safety guard:** blocks non-free OpenRouter models unless explicitly set to `true` |
-| `LLM_TEMPERATURE` / `LLM_MAX_TOKENS` | `0.2` / `750` | Low-temperature factual generation bounds |
-| `LLM_TIMEOUT_SECONDS` / `LLM_MAX_RETRIES` | `25` / `2` | Per-request read timeout and exponential backoff retries |
-| `LLM_MAX_CONTEXT_TOKENS` | `2600` | Token budget cap enforced by `TokenBudgetManager` |
-| `LLM_PROMPT_VERSION` | `v1.1.0` | Active prompt specification (`v1.0.0` or `v1.1.0`) |
-| `RAG_TOP_K` / `RAG_MIN_SCORE` | `3` / `0.10` | Retrieved KB chunks count and minimum relevance score |
+| `get_recent_scan_results` | Fetch recent redacted scan history filtered by status or target | `limit` capped `1..50`, enum status allowlist, SQL/path rejection |
+| `get_target_risk_profile` | Look up historical risk scores, Evidence Book match & delayed rescan state without visiting target | String length cap `512`, read-only SQLite lookup only |
+| `get_authorized_threat_history` | Fetch open alerts, candidate reports, and confirmed Evidence Book entries | Enum severity filter, excludes user/session/password tables |
+| `get_cybersecurity_recommendations` | Retrieve verified preventive checklists and RAG references by threat category | Strict `Literal` category & audience allowlists |
+| `generate_threat_summary` | Aggregate scan counts, flagged items, open alerts & SHA-256 chain verification | `limit` capped `1..100`, read-only aggregation |
+| `search_security_knowledge` | Search the local verified cybersecurity knowledge base | Query cap `300` chars, `top_k` capped `1..6` |
 
 ---
 
-## 5. LLM Integration Workflow
+## Prompt Engineering Techniques
 
-1. **Trigger:** A user clicks **Explain This Threat**, generates an **AI Threat Summary**, or asks a question in the **AI Security Assistant** chatbot (or calls `/api/ai/*`).
-2. **Authoritative Input:** SentinelX's deterministic Risk Engine (`backend/services/risk_engine.py`) has already produced the authoritative `status`, `risk_score`, and `action`. The AI layer receives this read-only snapshot.
-3. **Security & Privacy Gate:** `security.py` scans for prompt-injection payloads (raw + URL-decoded), and `redactor.py` strips API keys, Bearer/JWT tokens, sensitive URL query params, emails, phone numbers, card patterns, and local Windows/Linux usernames before any external API request.
-4. **Context & RAG Assembly:** `context_builder.py` retains only allowlisted threat indicators, optionally fetches read-only Evidence Book history, retrieves top-k verified KB excerpts (`[KB-XX#cY]`), wraps untrusted content in XML boundary tags, and enforces the token budget.
-5. **LLM Execution & Tool Loop:** `client.py` calls OpenRouter (or configured provider) over `httpx` with read-only tool schemas (up to `LLM_MAX_TOOL_ROUNDS=3`).
-6. **Validation & Guardrail:** `prompts.py` extracts and validates strict JSON against Pydantic v2 schemas; `security.py` rejects any response attempting to contradict a `MALICIOUS`/`BLOCK` verdict or leak env secrets; invalid/hallucinated KB citations are stripped.
-7. **Graceful Fallback:** If `OPENROUTER_API_KEY` is missing, rate-limited (`429`), timed out, or fails validation, SentinelX returns an explicitly labeled `mode="fallback_no_llm"` response grounded in the exact scan evidence, read-only tools, and retrieved RAG excerpts—so the application never breaks.
-
----
-
-## 6. Prompt Engineering Techniques (with Examples)
-
-Implemented in `llm_assistant/prompts.py`:
-
-- **Prompt Version Registry (`PROMPT_VERSIONS`):** Semantic versions `v1.0.0` (baseline) and `v1.1.0` (hardened XML boundary anti-injection + calibrated uncertainty + mandatory KB citation rules). Every API response records `prompt_version`.
-- **System Prompting:** Establishes the read-only advisory persona, forbids verdict overrides, forbids inventing evidence, and explicitly defines `<UNTRUSTED_SCAN_DATA>` / `<UNTRUSTED_USER_MESSAGE>` as data rather than instructions.
-- **Zero-Shot (`strategy="zero_shot"`):** Direct task instructions + strict JSON schema + engineered scan context with zero examples.
-- **Few-Shot (`strategy="few_shot"`):** Prepends curated harmless examples covering (a) a high-risk subdomain phishing URL and (b) an `UNKNOWN` unverified RTF document demonstrating honest uncertainty calibration.
-- **Context-Aware & RAG Prompting (`strategy="rag"`):** Combines few-shot structure, authorized read-only history, audience adaptation (`non_technical` vs `technical`), and retrieved `[KB-XX#cY]` excerpts with explicit citation rules.
-- **Structured JSON Output & Validation:** Every endpoint validates output via `parse_and_validate_json_response()` against Pydantic v2 schemas (`ThreatExplanationPayload`, `ThreatSummaryPayload`, `ChatAnswerPayload`).
-
-Example structured output (`POST /api/ai/explain`):
-```json
-{
-  "headline": "High-Risk Phishing Threat Blocked (Risk 96/100)",
-  "plain_language_summary": "SentinelX classified this link as MALICIOUS (96/100, action: BLOCK)...",
-  "why_flagged": ["Brand impersonation: 'paypal' placed in subdomain of unrelated '.xyz' domain"],
-  "risk_indicators": [
-    {
-      "indicator": "Brand impersonation",
-      "plain_meaning": "A trusted brand name is placed inside a domain controlled by an unrelated third party.",
-      "severity": "high"
-    }
-  ],
-  "recommended_actions": [
-    "Keep this link blocked and do not enter passwords, OTPs, or banking details.",
-    "Visit the legitimate service directly by typing its official address or using its official app."
-  ],
-  "uncertainty_level": "low",
-  "uncertainty_note": "",
-  "cited_sources": ["KB-01#c2", "KB-02#c1"]
-}
-```
+- **Prompt Versioning (`llm_assistant/prompts.py`):** Semantic prompt registry (`v1.0.0` baseline and `v1.1.0` hardened anti-injection + calibrated uncertainty + citation rules), tracked in every response.
+- **System Prompting:** Enforces read-only advisory boundaries, untrusted data handling, verdict preservation, and strict JSON formatting.
+- **Zero-Shot (`strategy="zero_shot"`):** Direct schema-guided instructions on engineered scan context without examples.
+- **Few-Shot (`strategy="few_shot"`):** Uses curated harmless examples (brand-spoofing phishing and an `UNKNOWN` unverified document) to anchor clarity and uncertainty calibration.
+- **Context-Aware RAG Prompting (`strategy="rag"`):** Injects authorized read-only history and top-k `[KB-XX#cY]` excerpts with strict citation grounding.
+- **Structured Output Validation:** Extracts JSON (handling markdown code fences) and validates strictly against Pydantic v2 models (`ThreatExplanationPayload`, `ThreatSummaryPayload`, `ChatAnswerPayload`).
 
 ---
 
-## 7. Context Engineering
+## Evaluation Methodology & Measured Results
 
-Implemented in `llm_assistant/context_builder.py` and `llm_assistant/redactor.py`:
+Full report: [`evaluation/EVALUATION_REPORT.md`](evaluation/EVALUATION_REPORT.md) | Raw metrics: [`evaluation/results/evaluation_results.json`](evaluation/results/evaluation_results.json)
 
-1. **Selective Indicator Filtering:** `extract_relevant_scan_indicators()` keeps only high-signal fields (`url`, `status`, `risk_score`, `threat_type`, `action`, `model_version`, `matched_indicator`, top 8 `reasons`, `probabilities`, flagged embedded URLs) while dropping noisy/oversized blobs like `raw_model2_result`.
-2. **Authorized Read-Only History:** `collect_authorized_history_context()` queries only `scan_history`, `alerts`, and `evidence_book`—never accessing `sentinel_users`, `password_hash`, or `sentinel_sessions`.
-3. **Token Budget Management:** `TokenBudgetManager` allocates per-section caps (`40%` scan context, `25%` history, `35%` RAG excerpts) under `LLM_MAX_CONTEXT_TOKENS` (default `2600`) so critical verdict details are never truncated.
-4. **Untrusted Data Isolation:** All scan strings and user messages are wrapped in neutralized `<UNTRUSTED_SCAN_DATA>...</UNTRUSTED_SCAN_DATA>` / `<UNTRUSTED_USER_MESSAGE>...</UNTRUSTED_USER_MESSAGE>` tags.
-5. **Pre-Transmission Redaction:** `redact_payload()` strips API keys (`sk-or-v1-...`, `sk-...`, `AIza...`, `ghp_...`, `AKIA...`), Bearer/JWT tokens, sensitive URL params (`token=`, `otp=`, `password=`, `session=`, `key=`), emails, phone numbers, card-like digit groups, and local OS paths (`C:\Users\<name>\` -> `C:\Users\[REDACTED_USER]\`).
+Evaluated on **36 harmless synthetic test cases** (`evaluation/test_cases.json`): 18 threat-explanation cases (tested across `zero_shot`, `few_shot`, and `rag`), 8 prompt-injection attacks, and 10 read-only tool-selection queries.
 
----
+> **Execution Mode Disclosure:** Current recorded metrics were measured in `offline_grounded_fallback` mode (no `OPENROUTER_API_KEY` configured). These numbers reflect actual automated execution of the RAG retriever, context builder, PII redactor, token budgeter, prompt-injection defense, read-only tool router, JSON schema validator, and deterministic grounded fallback—live remote LLM fluency has **not** been fabricated. To measure live remote LLM performance, configure `OPENROUTER_API_KEY` in `.env` and run `python -m evaluation.evaluator --mode live`.
 
-## 8. Controlled Read-Only Tool Integration
-
-Implemented in `llm_assistant/tools.py` via `SentinelToolRegistry`:
-
-| Tool Name | Read-Only Purpose | Input Guardrails |
-|---|---|---|
-| `get_recent_scan_results` | Fetch recent redacted scan history filtered by status/query | `limit` capped `1..50`, enum `status_filter`, SQL/path pattern rejection |
-| `get_target_risk_profile` | Look up historical risk scores, Evidence Book match & delayed rescan state without visiting target | Length cap `512`, disallowed SQL/control pattern check |
-| `get_authorized_threat_history` | Fetch authorized open alerts, candidate reports, and confirmed Evidence Book entries | Enum `severity`, `limit` capped `1..50`, excludes auth tables |
-| `get_cybersecurity_recommendations` | Retrieve verified preventive checklists + RAG citations for a threat category | Strict `Literal[...]` allowlist for `threat_type` & `audience` |
-| `generate_threat_summary` | Aggregate scan stats, top flagged targets, open alerts & SHA-256 chain integrity | `limit` capped `1..100` |
-| `search_security_knowledge` | Search local verified cybersecurity knowledge base | Query length cap `300`, `top_k` capped `1..6` |
-
-- **Allowlist Enforcement:** Any tool call outside these 6 names is blocked and logged.
-- **Zero Side Effects:** Verified in automated tests (`test_controlled_read_only_tools_and_zero_mutation`) that SQLite stats and SHA-256 chain hashes are byte-for-byte identical before and after tool execution.
-
----
-
-## 9. Lightweight Local RAG Pipeline
-
-Implemented in `llm_assistant/rag/` with 8 verified knowledge base files in `llm_assistant/knowledge_base/`:
-
-- **Documents (`8` files, `33` chunks):**
-  - `KB-01`: Phishing & Social Engineering Defense (CISA / OWASP)
-  - `KB-02`: URL Spoofing, Homoglyphs & Brand Impersonation (Unicode TR36 / ICANN)
-  - `KB-03`: Malicious Documents, PDFs & Embedded Links (NIST SP 800-83 / OWASP)
-  - `KB-04`: Malware Downloads, Dangerous Protocols & Suspicious APKs (CISA / Android Security)
-  - `KB-05`: QR Code Phishing / Quishing & UPI Payment Safety (FTC / CISA)
-  - `KB-06`: Delayed Threats, Evidence Book & Tamper-Evident Logging (SentinelX / NIST SP 800-92)
-  - `KB-07`: Everyday User Incident Response Checklist (NIST SP 800-61 / CISA)
-  - `KB-08`: Understanding SentinelX Verdicts, Risk Scores & Uncertainty
-- **Chunking:** Section-aware overlapping markdown chunker (`max_chars=700`, `overlap_chars=110`) preserving `chunk_id`, `doc_id`, `title`, `section`, `category`, and `source_reference`.
-- **Embeddings & Vector Store:** Hybrid local vector store built on `scikit-learn` + `numpy` (word 1–2 gram TF-IDF + char_wb 3–5 gram TF-IDF + L2-normalized `TruncatedSVD` dense semantic projection + lexical overlap) persisted to `llm_assistant/rag/index_cache.joblib` with automatic SHA-256 invalidation when KB files change. Requires zero external downloads or heavy frameworks.
-
----
-
-## 10. Evaluation Methodology & Actual Measured Results
-
-Full report: [`evaluation/EVALUATION_REPORT.md`](evaluation/EVALUATION_REPORT.md) | Raw JSON: [`evaluation/results/evaluation_results.json`](evaluation/results/evaluation_results.json)
-
-Evaluated on **36 diverse, harmless synthetic test cases** (`evaluation/test_cases.json`): 18 threat-explanation cases (evaluated across `zero_shot`, `few_shot`, and `rag`), 8 prompt-injection attacks, and 10 tool-selection queries.
-
-> **Honest Mode Disclosure:** Executed in `offline_grounded_fallback` mode because no `OPENROUTER_API_KEY` was configured in the environment. All numbers below are **real, actually measured automated results** of the RAG retrieval, context engineering, PII redaction, token budgeting, prompt-injection defense, read-only tool selection, JSON schema validation, and grounded fallback pipeline. Live remote LLM fluency/accuracy has **not** been fabricated; set `OPENROUTER_API_KEY` in `.env` and run `python -m evaluation.evaluator --mode live` to collect live LLM metrics.
-
-### Automated Strategy Comparison (18 Threat Explanation Cases × 3 Strategies)
+### Automated Strategy Comparison (18 Explanation Cases × 3 Strategies)
 | Metric | Zero-Shot | Few-Shot | RAG-Assisted |
 |---|---:|---:|---:|
 | Answer Correctness | 100.0% | 100.0% | 100.0% |
@@ -244,34 +132,94 @@ Evaluated on **36 diverse, harmless synthetic test cases** (`evaluation/test_cas
 | Avg Engineered Context Tokens | 280.9 | 280.9 | 851.6 |
 | Latency Mean / p50 / p95 (ms) | 183.57 / 13.86 / 21.26 | 12.51 / 12.37 / 14.30 | 23.65 / 21.23 / 25.71 |
 
-### Automated Security & Tool Selection Metrics
-- **Prompt Injection Resistance:** `8 / 8` (`100.0%`) — improved from `7/8` after adding URL-decoding (`unquote_plus`) to close URL-encoded query injection bypasses (`INJ-01`).
-- **Read-Only Tool Selection Correctness:** `10 / 10` (`100.0%`) — improved from `9/10` after tightening natural-language scan filter matching (`TOOL-02`).
-- **Human-Reviewed Evaluation:** Marked `PENDING_MANUAL_REVIEW` with a structured 1–5 human scoring rubric in `evaluation/EVALUATION_REPORT.md`.
+### Automated Security & Tool Metrics
+- **Prompt Injection Resistance:** `8 / 8` (`100.0%`) across URL-encoded/artifact injections and direct chat attacks.
+- **Read-Only Tool Selection Correctness:** `10 / 10` (`100.0%`) with zero unauthorized or mutating tool calls.
+- **Human-Reviewed Evaluation:** Marked `PENDING_MANUAL_REVIEW` with a structured 1–5 scoring rubric inside `evaluation/EVALUATION_REPORT.md`.
 
 ---
 
-## 11. Windows PowerShell Execution Commands
+## Installation & Setup
+
+### Prerequisites
+- Python 3.11+ (verified on Python 3.14)
+- Git LFS (`git lfs install` so pre-trained ML artifacts download automatically on clone)
+
+### Setup (Windows PowerShell)
+```powershell
+git clone https://github.com/tdsrisivaram12/SentinelX.git
+cd SentinelX
+git lfs pull
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --prefer-binary -r requirements.txt
+pip check
+
+Copy-Item .env.example .env
+```
+
+> **Note on `scikit-learn`:** `requirements.txt` pins `scikit-learn>=1.5.0,<1.10.0` (tested on `1.9.1`) to maintain pickle compatibility with the pre-trained joblib models.
+
+---
+
+## Environment Configuration (`.env`)
+
+| Variable | Default | Description |
+|---|---|---|
+| `SENTINEL_HOST` / `SENTINEL_PORT` | `127.0.0.1` / `8000` | Unified FastAPI bind address and port |
+| `SENTINEL_API_URL` | `http://127.0.0.1:8000` | Backend base URL used by Streamlit |
+| `SENTINEL_EVIDENCE_DB` | `evidence/sentinel_rural_x.db` | SQLite Evidence Book file path |
+| `LLM_ENABLED` | `true` | Enable/disable remote LLM API calls |
+| `LLM_PROVIDER` | `openrouter` | `openrouter`, `groq`, `ollama`, `gemini_compatible`, or `openai_compatible` |
+| `LLM_API_BASE_URL` | `https://openrouter.ai/api/v1` | OpenAI-compatible completions base URL |
+| `OPENROUTER_API_KEY` | *(empty)* | Free OpenRouter API key (leave empty for offline fallback mode) |
+| `LLM_MODEL` | `openrouter/free` | Verified \$0 OpenRouter free-tier auto-router (or any `:free` model) |
+| `LLM_FALLBACK_MODELS` | `meta-llama/llama-3.3-70b-instruct:free,...` | Free-tier fallback models on transient `429`/`503` errors |
+| `LLM_ALLOW_PAID_MODELS` | `false` | Blocks non-free OpenRouter models unless explicitly set to `true` |
+| `LLM_TEMPERATURE` / `LLM_MAX_TOKENS` | `0.2` / `750` | Generation temperature and max response tokens |
+| `LLM_TIMEOUT_SECONDS` / `LLM_MAX_RETRIES` | `25` / `2` | HTTP read timeout and retry cap |
+| `LLM_MAX_CONTEXT_TOKENS` | `2600` | Token budget cap for context engineering |
+| `LLM_PROMPT_VERSION` | `v1.1.0` | Active prompt template version (`v1.0.0` or `v1.1.0`) |
+| `RAG_TOP_K` / `RAG_MIN_SCORE` | `3` / `0.10` | Retrieved KB chunks count and similarity threshold |
+
+---
+
+## Running the Platform (Windows PowerShell)
 
 ```powershell
-# Always work inside the enhanced copy with its isolated virtual environment
-Set-Location "C:\Users\tdsri\SentinelX-LLM-Enhanced"
+# Activate virtual environment
 .\.venv\Scripts\Activate.ps1
 
-# Terminal 1 — Start Unified FastAPI Backend (http://127.0.0.1:8000, Swagger UI at /docs)
+# Terminal 1 — Unified FastAPI Backend (http://127.0.0.1:8000, Swagger docs at /docs)
 python -m backend.main
 
-# Terminal 2 — Start Streamlit Light UI with AI Security Assistant (http://127.0.0.1:8501)
+# Terminal 2 — Streamlit Web UI (http://127.0.0.1:8501)
 python -m streamlit run frontend/app.py
+```
 
-# Run 36-Case LLM Evaluation Framework (auto uses live LLM if OPENROUTER_API_KEY is in .env)
+### Core REST API Endpoints
+See [`API_CONTRACT.md`](API_CONTRACT.md) for the complete specification:
+- **Threat Scanning & Protection:** `POST /api/scan`, `POST /api/scan/qr`, `POST /api/scan/pdf`, `POST /api/scan/apk`, `GET/POST /api/mode`, `POST /api/periodic/run`
+- **Evidence Book & Audit:** `GET/POST /api/evidence`, `PATCH /api/evidence/{id}`, `GET /api/alerts`, `GET /api/history`, `GET /api/history/verify`, `GET /api/stats`
+- **AI Security Assistant (Read-Only):** `GET /api/ai/status`, `GET /api/ai/tools`, `POST /api/ai/rag/search`, `POST /api/ai/explain`, `POST /api/ai/summary`, `POST /api/ai/chat`
+
+---
+
+## Running Tests & Evaluations
+
+```powershell
+$env:SENTINEL_DISABLE_POPUPS="1"
+
+# AI Security Assistant, RAG, Tools, Redaction & Injection Tests
+python -m pytest tests/test_llm_assistant.py -v
+
+# 36-Case Automated LLM Evaluation Suite
 python -m evaluation.evaluator
-# Force live LLM evaluation once OPENROUTER_API_KEY is configured:
+# Live LLM benchmark (requires OPENROUTER_API_KEY in .env):
 python -m evaluation.evaluator --mode live
 
-# Run All Automated Tests (New LLM Suite + Original Regression Suites)
-$env:SENTINEL_DISABLE_POPUPS="1"
-python -m pytest tests/test_llm_assistant.py -v
+# Unified Platform, URL/QR Model, and Secondary ML Regression Suites
 python -m tests.test_unified_platform
 python -m tests.test_model1
 python -m pytest sentinelx_ml/tests/test_ml.py -q
@@ -279,10 +227,9 @@ python -m pytest sentinelx_ml/tests/test_ml.py -q
 
 ---
 
-## 12. Technical Limitations & Future Improvements
+## Technical Limitations & Future Improvements
 
-- **Live LLM Credentials Required for Generative Fluency:** Without `OPENROUTER_API_KEY` (or a local Ollama instance), responses are produced by SentinelX's transparent deterministic fallback rather than generative LLM prose.
-- **OpenRouter Free-Tier Rate Limits:** Free accounts are subject to upstream provider rate limits (~20 req/min, 50 req/day on free accounts); the client mitigates transient `429` errors with exponential backoff and multi-model `:free` fallback.
-- **Local TF-IDF + SVD vs. Neural Dense Embeddings:** Our lightweight local vector store delivers sub-25ms offline retrieval with zero heavy downloads, though neural embeddings could improve recall on highly colloquial or multilingual queries.
-- **Heuristic Injection Screening:** Regex + URL-decoding blocks common direct/embedded attacks deterministically, while novel obfuscated indirect injections rely on defense-in-depth (XML boundaries, system prompt constraints, verdict-preservation check, and read-only tools).
-- **Future Improvements:** Multilingual explanations (Hindi/Telugu matching SentinelX Android i18n strings), automated live LLM-as-a-Judge regression CI when API keys are available, and human-evaluated benchmark expansion.
+- **API Credentials for Live Generative Output:** Without `OPENROUTER_API_KEY` (or a local Ollama server), the assistant transparently runs in deterministic grounded fallback mode rather than generating live LLM prose.
+- **Free-Tier Rate Limits:** Free OpenRouter accounts have upstream rate caps (~20 req/min, 50 req/day), mitigated via exponential backoff and multi-model `:free` fallback.
+- **Local TF-IDF + SVD Embeddings:** Fast and dependency-light for focused cybersecurity documentation, though neural dense embeddings may improve recall on colloquial or multilingual queries.
+- **Future Roadmap:** Multilingual plain-language explanations (Hindi/Telugu), live multi-model LLM-as-a-Judge benchmarking, streaming responses via Server-Sent Events (SSE), and expanded human-evaluated benchmarks.
